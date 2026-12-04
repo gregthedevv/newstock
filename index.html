@@ -108,68 +108,30 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 
 <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 10px 0"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #F58FB0, #7C5CFF); display: grid; place-items: center; color: #fff; font-weight: 600">O</span><div><div style="font-weight: 600; font-size: 13px">Olivia Rhye</div><div style="font-size: 12px; color: #5F5C85">Product Designer</div></div></div>
 </aside>
-<div style="flex: 999 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div><div style="font-size: 22px; font-weight: 500">Good morning, Olivia 👋</div><div style="font-size: 13px; color: #5F5C85">Here's what's happening with your team today · <span id="active-view">Home</span></div></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px">
-<div class="card" style="padding: 18px; border-radius: 18px; border: 1px solid #EEE9FB; background: #fff">
-<div style="font-size: 13px; font-weight: 600; margin-bottom: 14px">Progress overview</div>
-<div style="display: flex; align-items: center; gap: 16px"><div role="img" aria-label="75 percent complete" style="width: 84px; height: 84px; border-radius: 50%; background: conic-gradient(#6A45E0 0 75%, #E7E0FB 75% 100%); display: grid; place-items: center"><div style="width: 60px; height: 60px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 600">75%</div></div><div style="font-size: 13px">Tasks completed<div style="color: #0F7A55; font-weight: 600">+12%</div><div style="color: #5F5C85; font-size: 12px">vs last week</div></div></div>
+<div style="flex: 999 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="font-size: 22px; font-weight: 500">Stocks</div><div id="stock-status" aria-live="polite" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4770"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #0F7A55"></span><span id="status-text">Loading…</span></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5C85; padding: 6px 4px; border-bottom: 1px solid #EEE9FB"><span>Asset</span><span>Price · 24h</span></div>
+<div id="stock-rows" style="display: flex; flex-direction: column; min-height: 420px">
+<template id="row-tpl">
+<div style="display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid #EEE9FB">
+<span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E9E2FF; color: #4A2FBF; display: grid; place-items: center; font-weight: 600; font-size: 14px; overflow: hidden">__LETTER__<img src="__LOGO__" alt="" onerror="this.style.display=&#39;none&#39;" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff"></span>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__SYM__</div><div style="font-size: 12px; color: #5F5C85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">__NAME__</div></div>
+<div style="text-align: right; font-variant-numeric: tabular-nums"><div style="font-weight: 600; font-size: 14px">__PRICE__</div><div style="font-size: 12px; font-weight: 600; color: __CHGCOLOR__">__CHG__</div></div>
 </div>
-<div class="card" style="padding: 18px; border-radius: 18px; border: 1px solid #EEE9FB; background: #fff">
-<div style="font-size: 13px; font-weight: 600; margin-bottom: 14px">Team activity</div>
-<div role="img" aria-label="Weekly team activity bar chart" style="display: flex; align-items: flex-end; justify-content: space-between; height: 84px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 46px; border-radius: 6px; background: #6A45E0"></div>M</div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 22px; border-radius: 6px; background: #6A45E0"></div>T</div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 34px; border-radius: 6px; background: #6A45E0"></div>W</div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 62px; border-radius: 6px; background: #6A45E0"></div>T</div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 40px; border-radius: 6px; background: #6A45E0"></div>F</div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 18px; border-radius: 6px; background: #F3A6CC"></div>S</div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #5F5C85"><div style="width: 9px; height: 50px; border-radius: 6px; background: #F3A6CC"></div>S</div>
-</div>
-</div>
-<div class="card" style="padding: 18px; border-radius: 18px; border: 1px solid #EEE9FB; background: #fff; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600">Projects</div>
-<div><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span>Website Redesign</span><span>80%</span></div><div style="height: 6px; border-radius: 6px; background: #E7E0FB"><div style="width: 80%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #6A45E0, #A98BFF)"></div></div></div><div><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span>Marketing Campaign</span><span>60%</span></div><div style="height: 6px; border-radius: 6px; background: #E7E0FB"><div style="width: 60%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #6A45E0, #A98BFF)"></div></div></div><div><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span>Mobile App Launch</span><span>45%</span></div><div style="height: 6px; border-radius: 6px; background: #E7E0FB"><div style="width: 45%; height: 6px; border-radius: 6px; background: linear-gradient(90deg, #6A45E0, #A98BFF)"></div></div></div>
-</div>
-<div class="card" style="padding: 18px; border-radius: 18px; border: 1px solid #EEE9FB; background: #fff; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; font-weight: 600">Upcoming</div>
-<div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 10px; background: #CDEFE6"></span><div style="font-size: 12px"><div style="font-weight: 600">Design review</div><div style="color: #5F5C85">Today, 10:00 AM</div></div></div><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 10px; background: #DCD6FF"></span><div style="font-size: 12px"><div style="font-weight: 600">Client call</div><div style="color: #5F5C85">Today, 2:30 PM</div></div></div><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 10px; background: #FFD3E4"></span><div style="font-size: 12px"><div style="font-weight: 600">Project kickoff</div><div style="color: #5F5C85">Tomorrow, 11:00 AM</div></div></div>
-</div>
+</template>
 </div>
 </div>
 </div>
 </section>
 
-<section id="cta" class="rise" style="position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 44px 40px; border-radius: 28px; background: linear-gradient(100deg, #2F1F92 0%, #5B3FD0 34%, #E58BC6 70%, #FFB07C 100%); box-shadow: 0 20px 60px rgba(40,20,110,.25)">
-<div style="flex: 0 1 520px; min-width: 0">
-<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; margin-bottom: 12px">READY TO GET STARTED?</div>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4vw, 44px); line-height: 1.15">Let's build something <em style="color: #FFC9A3">extraordinary</em> together.</h2>
+
+
 </div>
-<a href="#top" class="btn">Get started — it's free <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<div aria-hidden="true" class="float" style="position: absolute; right: -30px; top: -40px; width: 250px; height: 250px; border-radius: 50%; border: 30px solid rgba(255,255,255,.32); box-shadow: inset 0 0 40px rgba(255,255,255,.6), 0 0 50px rgba(255,150,110,.6); transform: rotate(-20deg) scaleY(.8)"></div>
-</section>
-
-<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; padding: 22px 34px; border-radius: 22px; background: #F6F3FF; border: 1px solid #fff; color: #15133A; font-size: 19px; font-weight: 600">
-<span style="font-size: 11px; letter-spacing: .1em">TRUSTED BY INNOVATIVE TEAMS</span><span>LUMEN</span><span>ORBITA</span><span>SHELBY</span><span style="font-weight: 500">avena.</span><span style="letter-spacing: .12em">VISTA</span><span>Ecko</span><span>Pulsar</span>
-</section>
-
-<footer id="footer" style="color: #15133A; display: flex; flex-direction: column; gap: 26px; padding: 14px 14px 0">
-<div style="display: flex; flex-wrap: wrap; gap: 30px">
-<div style="flex: 1 1 220px; font-size: 14px; line-height: 1.5"><div style="font-size: 18px; font-weight: 600; letter-spacing: .04em; margin-bottom: 10px">AURALIS</div>The intelligent workspace for teams that want to do more, together.</div>
-
-<div style="flex: 1 1 120px; display: flex; flex-direction: column; font-size: 14px"><div style="font-weight: 600; margin-bottom: 6px">Product</div><a href="#top" style="padding: 6px 0">Features</a><a href="#top" style="padding: 6px 0">Integrations</a><a href="#top" style="padding: 6px 0">Changelog</a><a href="#top" style="padding: 6px 0">Pricing</a></div>
-
-<div style="flex: 1 1 120px; display: flex; flex-direction: column; font-size: 14px"><div style="font-weight: 600; margin-bottom: 6px">Solutions</div><a href="#top" style="padding: 6px 0">For teams</a><a href="#top" style="padding: 6px 0">For agencies</a><a href="#top" style="padding: 6px 0">For startups</a><a href="#top" style="padding: 6px 0">Enterprise</a></div>
-
-<div style="flex: 1 1 120px; display: flex; flex-direction: column; font-size: 14px"><div style="font-weight: 600; margin-bottom: 6px">Resources</div><a href="#top" style="padding: 6px 0">Blog</a><a href="#top" style="padding: 6px 0">Help center</a><a href="#top" style="padding: 6px 0">Templates</a><a href="#top" style="padding: 6px 0">Guides</a></div>
-
-<div style="flex: 1 1 120px; display: flex; flex-direction: column; font-size: 14px"><div style="font-weight: 600; margin-bottom: 6px">Company</div><a href="#top" style="padding: 6px 0">About us</a><a href="#top" style="padding: 6px 0">Careers</a><a href="#top" style="padding: 6px 0">Contact</a><a href="#top" style="padding: 6px 0">Press</a></div>
-
-<form style="flex: 1 1 240px; font-size: 14px" id="newsletter">
-<label for="nl" style="font-weight: 600; display: block; margin-bottom: 6px">Stay in the loop</label>
-<div style="margin-bottom: 12px">Get the latest updates and insights straight to your inbox.</div>
-<div style="display: flex; align-items: center; background: #F6F3FF; border-radius: 999px; padding: 4px 4px 4px 18px"><input id="nl" type="email" placeholder="Enter your email" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; font: inherit; color: #15133A; outline-offset: 4px"><button type="submit" aria-label="Subscribe" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #12112E; color: #fff; cursor: pointer; font-size: 18px">→</button></div>
-<div id="thanks" aria-live="polite" style="margin-top: 8px; min-height: 20px"></div>
-</form>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; padding-top: 16px; border-top: 1px solid rgba(21,19,58,.18)"><span>© 2026 Auralis. All rights reserved.</span><span style="display: flex; gap: 24px"><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a></span></div>
+<footer id="cta" style="position: relative; max-width: 1600px; margin: 0 auto">
+<img src="footer.jpg" alt="Call to action banner, partner logos and footer links on a violet to peach gradient" style="display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 5%); mask-image: linear-gradient(transparent, #000 5%)">
+<span id="footer" style="position: absolute; top: 45%"></span>
+<a href="#top" aria-label="Get started, it is free" style="position: absolute; left: 44.57%; width: 18.56%; top: 18.46%; height: 8.85%; border-radius: 999px"></a>
 </footer>
-
-</div>
 </div>
 <script>
 (function () {
@@ -193,6 +155,35 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       if (view) view.textContent = btn.getAttribute('data-menu');
     });
   });
+  var rowsEl = document.getElementById('stock-rows'), tplEl = document.getElementById('row-tpl'), statusEl = document.getElementById('status-text');
+  if (rowsEl && tplEl) {
+    var tpl = tplEl.innerHTML, loaded = false;
+    var NAMES = { NVDA: 'NVIDIA', TSLA: 'Tesla', AAPL: 'Apple', MSFT: 'Microsoft', GOOGL: 'Alphabet', AMZN: 'Amazon', META: 'Meta Platforms', AMD: 'AMD', COIN: 'Coinbase', HOOD: 'Robinhood', PLTR: 'Palantir', MSTR: 'Strategy', NFLX: 'Netflix', INTC: 'Intel', ORCL: 'Oracle', MU: 'Micron' };
+    var WANT = Object.keys(NAMES);
+    var load = function () {
+      fetch('https://api.hyperliquid.xyz/info', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'metaAndAssetCtxs', dex: 'xyz' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var all = d[0].universe.map(function (u, i) { return { sym: String(u.name).split(':').pop().replace(/[^A-Za-z0-9.]/g, ''), ctx: d[1][i], off: u.isDelisted }; })
+            .filter(function (x) { return !x.off && x.ctx && Number(x.ctx.markPx) > 0; });
+          var picked = WANT.map(function (w) { return all.filter(function (x) { return x.sym === w; })[0]; }).filter(Boolean);
+          var rest = all.filter(function (x) { return picked.indexOf(x) < 0; }).sort(function (a, b) { return Number(b.ctx.dayNtlVlm) - Number(a.ctx.dayNtlVlm); });
+          rowsEl.innerHTML = picked.concat(rest).slice(0, 8).map(function (x) {
+            var px = Number(x.ctx.markPx), prev = Number(x.ctx.prevDayPx), chg = prev ? (px - prev) / prev * 100 : 0;
+            return tpl.split('__SYM__').join(x.sym).split('__NAME__').join(NAMES[x.sym] || x.sym).split('__LETTER__').join(x.sym.charAt(0))
+              .split('__LOGO__').join('https://financialmodelingprep.com/image-stock/' + x.sym + '.png')
+              .split('__PRICE__').join('$' + px.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
+              .split('__CHG__').join((chg >= 0 ? '▲ +' : '▼ ') + chg.toFixed(2) + '%')
+              .split('__CHGCOLOR__').join(chg >= 0 ? '#0F7A55' : '#C0283B');
+          }).join('');
+          loaded = true;
+          if (statusEl) statusEl.textContent = 'Live';
+        })
+        .catch(function () { if (!loaded && statusEl) statusEl.textContent = 'Could not load live prices'; });
+    };
+    load();
+    setInterval(load, 10000);
+  }
   var form = document.getElementById('newsletter');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
