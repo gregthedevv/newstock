@@ -20,13 +20,14 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 .float{animation:float 7s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite reverse}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
-@media(max-width:820px){.navlinks{display:none!important}.login{display:none!important}}
+.mob{display:none}
+@media(max-width:820px){.desk{display:none!important}.mob{display:block!important}}
 @media(prefers-reduced-motion:reduce){.rise,.float,.float2{animation:none}}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: linear-gradient(165deg, #2A1B7A 0%, #4B2FB8 22%, #A866CF 44%, #F29CC8 64%, #FFB38A 84%, #FFD2B0 100%); color: #fff; overflow: hidden">
-<header id="top" style="position: relative; max-width: 1600px; margin: 0 auto">
+<div id="top" style="min-height: 100vh; background: linear-gradient(165deg, #2A1B7A 0%, #4B2FB8 22%, #A866CF 44%, #F29CC8 64%, #FFB38A 84%, #FFD2B0 100%); color: #fff; overflow: hidden">
+<header class="desk" style="position: relative; max-width: 1600px; margin: 0 auto">
 <img src="hero.jpg" alt="Hero artwork: navigation bar, headline and floating glass ring and sphere on a violet to peach gradient" style="display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent)">
 <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">The future of work, reimagined.</h1>
 <a href="#features" aria-label="Product" style="position: absolute; left: 27.17%; width: 6.21%; top: 3.63%; height: 6.89%; border-radius: 999px"></a>
@@ -39,6 +40,19 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <a href="#cta" aria-label="Get started, it is free" style="position: absolute; left: 6.02%; width: 18.63%; top: 82.52%; height: 6.67%; border-radius: 999px"></a>
 <a href="#features" aria-label="Watch video" style="position: absolute; left: 26.40%; width: 10.09%; top: 83.39%; height: 5.08%; border-radius: 999px"></a>
 </header>
+<div class="mob" style="padding: 18px 20px 0">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>
+<a href="#features" class="btn">Get started <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; padding-top: 40px">
+<div class="glass" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #fff"></span><strong style="font-weight: 600">New</strong> AI-powered workspace</div>
+<h1 style="margin: 0; font-weight: 300; font-size: clamp(44px, 13vw, 64px); line-height: 1.05; letter-spacing: -.02em">The future<br>of work,<br><span style="background: linear-gradient(90deg, #F58FB0, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent">reimagined.</span></h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.9)">Productivity, collaboration and intelligence in one beautiful workspace.</p>
+<a href="#features" class="btn">Get started — it's free <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+</div>
+<img src="hero-mobile.jpg" alt="" style="display: block; width: calc(100% + 40px); height: auto; margin: 12px -20px 0; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent)">
+</div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 28px">
 
 <section class="glass rise" style="display: flex; flex-wrap: wrap; border-radius: 26px; padding: 14px 10px; background: rgba(40,24,120,.34)">
@@ -153,11 +167,33 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 
 
 </div>
-<footer id="cta" style="position: relative; max-width: 1600px; margin: 0 auto">
+<footer id="cta" class="desk" style="position: relative; max-width: 1600px; margin: 0 auto">
 <img src="footer.jpg" alt="Call to action banner, partner logos and footer links on a violet to peach gradient" style="display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 5%); mask-image: linear-gradient(transparent, #000 5%)">
 <span id="footer" style="position: absolute; top: 45%"></span>
 <a href="#top" aria-label="Get started, it is free" style="position: absolute; left: 44.57%; width: 18.56%; top: 18.46%; height: 8.85%; border-radius: 999px"></a>
 </footer>
+<div class="mob" style="padding: 0 20px 28px; color: #15133A">
+<section id="cta-m" style="border-radius: 28px; overflow: hidden; color: #fff; background: linear-gradient(180deg, #2F1F92 0%, #6A3FD0 32%, #E58BC6 62%, #FFB6A0 80%, #FDA05A 100%); box-shadow: 0 20px 50px rgba(40,20,110,.25)">
+<div style="padding: 32px 26px 6px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: .12em">READY TO GET STARTED?</div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15">Let's build something <em style="color: #FFC9A3">extraordinary</em> together.</h2>
+<a href="#top" class="btn">Get started — it's free <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+</div>
+<img src="ring.jpg" alt="" style="display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%)">
+</section>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding: 30px 6px 0; font-size: 14px">
+
+<div style="display: flex; flex-direction: column"><div style="font-weight: 600; margin-bottom: 4px">Product</div><a href="#top" style="padding: 7px 0">Features</a><a href="#top" style="padding: 7px 0">Integrations</a><a href="#top" style="padding: 7px 0">Changelog</a><a href="#top" style="padding: 7px 0">Pricing</a></div>
+
+<div style="display: flex; flex-direction: column"><div style="font-weight: 600; margin-bottom: 4px">Solutions</div><a href="#top" style="padding: 7px 0">For teams</a><a href="#top" style="padding: 7px 0">For agencies</a><a href="#top" style="padding: 7px 0">For startups</a><a href="#top" style="padding: 7px 0">Enterprise</a></div>
+
+<div style="display: flex; flex-direction: column"><div style="font-weight: 600; margin-bottom: 4px">Resources</div><a href="#top" style="padding: 7px 0">Blog</a><a href="#top" style="padding: 7px 0">Help center</a><a href="#top" style="padding: 7px 0">Templates</a><a href="#top" style="padding: 7px 0">Guides</a></div>
+
+<div style="display: flex; flex-direction: column"><div style="font-weight: 600; margin-bottom: 4px">Company</div><a href="#top" style="padding: 7px 0">About us</a><a href="#top" style="padding: 7px 0">Careers</a><a href="#top" style="padding: 7px 0">Contact</a><a href="#top" style="padding: 7px 0">Press</a></div>
+
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; margin: 22px 6px 0; padding-top: 16px; border-top: 1px solid rgba(21,19,58,.2)"><span>© 2026. All rights reserved.</span><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a></div>
+</div>
 </div>
 <script>
 (function () {
