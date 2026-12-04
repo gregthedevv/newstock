@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum — Elysium token tracker</title>
+<title>Quantum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -31,15 +31,15 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="max-width: 1200px; margin: 0 auto; padding: 22px 20px 0">
 <nav style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 500; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</a>
-<div class="glass navl" style="display: flex; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 15px"><a href="#features" style="padding: 12px 18px">Tokens</a><a href="#activity" style="padding: 12px 18px">Activity</a></div>
-<a href="#features" class="btn">Explore <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+<div class="glass navl" style="display: flex; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 15px"><a href="#features" style="padding: 12px 18px">Tokens</a><a href="#activity" style="padding: 12px 18px">Trades</a></div>
+<button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer"><b data-wl style="font-weight: 500">Connect wallet</b> <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
 </nav>
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 44px">
 <div class="rise" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<div class="glass" style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; font-size: 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #fff"></span><strong style="font-weight: 600">Live</strong> Elysium token tracker</div>
 <h1 style="margin: 0; font-weight: 300; font-size: clamp(44px, 7vw, 84px); line-height: 1.05; letter-spacing: -.02em">The pulse<br>of Elysium,<br><span style="background: linear-gradient(90deg, #F58FB0, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent">in real time.</span></h1>
-<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum tracks every token on Elysium live, with its own buys, sells, buybacks and burns in the open.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><a href="#features" class="btn">Explore tokens <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="#activity" style="display: inline-flex; align-items: center; min-height: 48px; font-size: 15px">View activity</a></div>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum tracks every token on Elysium and keeps a running history of trades.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer"><b data-wl style="font-weight: 500">Connect wallet</b> <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><a href="#activity" style="display: inline-flex; align-items: center; min-height: 48px; font-size: 15px">View trades</a></div>
+<div id="wallet-msg" aria-live="polite" style="font-size: 14px; min-height: 20px; color: rgba(255,255,255,.9)"></div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0"><img src="hero-mobile.jpg" alt="" style="display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%); mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%)"></div>
 </header>
@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <section id="features" class="rise" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; color: #15133A">
 <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="flex: 999 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="font-size: 22px; font-weight: 500">Elysium tokens</div><div id="stock-status" aria-live="polite" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4770"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #0F7A55"></span><span id="status-text">Loading…</span></div></div>
+<div id="stock-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Loading…</div>
 <div role="group" aria-label="Sort tokens" style="display: flex; flex-wrap: wrap; gap: 8px">
 
 <button type="button" data-sort="trending" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: #12112E; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Trending</button>
@@ -72,17 +72,16 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </div>
 </template>
 </div>
-<button type="button" id="load-more" style="display: none; align-self: center; min-height: 44px; padding: 0 26px; margin-top: 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Load more</button>
+<div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px">
+<button type="button" id="pg-prev" aria-label="Previous page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">←</button>
+<span id="pg-num" style="font-size: 14px; font-weight: 600; color: #4A2FBF; min-width: 64px; text-align: center">Page 1</span>
+<button type="button" id="pg-next" aria-label="Next page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">→</button>
+</div>
 </div>
 </div>
 <div id="activity" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 28px; display: flex; flex-direction: column; gap: 14px; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px"><h2 style="margin: 0; font-size: 22px; font-weight: 500">Quantum activity</h2><div id="act-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Token not launched yet</div></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-<div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7)"><div style="font-size: 12px; color: #4A4770">Total burned</div><div id="act-burned" style="font-size: 22px; font-weight: 600">—</div></div>
-<div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7)"><div style="font-size: 12px; color: #4A4770">Share of supply burned</div><div id="act-pct" style="font-size: 22px; font-weight: 600">—</div></div>
-<div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7)"><div style="font-size: 12px; color: #4A4770">Bought back</div><div id="act-bb" style="font-size: 22px; font-weight: 600">—</div></div>
-</div>
-<div id="act-empty" style="display: block; padding: 26px 12px; text-align: center; font-size: 14px; color: #4A4770">Buys, sells, buybacks and burns appear here once the Quantum token is live.</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px"><h2 style="margin: 0; font-size: 22px; font-weight: 500">Trade history</h2><div id="act-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Loading…</div></div>
+<div id="act-empty" style="display: none; padding: 26px 12px; text-align: center; font-size: 14px; color: #4A4770">No recent trades to show.</div>
 <div id="act-rows" style="display: flex; flex-direction: column">
 <template id="act-tpl">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid rgba(255,255,255,.55)">
@@ -103,13 +102,13 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
 <div style="font-size: 12px; font-weight: 600; letter-spacing: .12em">READY TO GET STARTED?</div>
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15">Let's build something <em style="color: #FFC9A3">extraordinary</em> together.</h2>
-<a href="#features" class="btn">Explore tokens <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+<button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer"><b data-wl style="font-weight: 500">Connect wallet</b> <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12112E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
 </div>
 <img class="ring" src="ring.jpg" alt="" style="flex: 1 1 320px; min-width: 0; max-width: 480px; width: 100%; height: auto; display: block; margin-left: auto">
 </section>
 <footer id="footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 26px 6px 0; font-size: 14px">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</div>
-<span>Live Elysium token tracker · © 2026 Quantum</span>
+<span>© 2026 Quantum</span>
 </footer>
 </div>
 </div>
@@ -135,15 +134,16 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       if (view) view.textContent = btn.getAttribute('data-menu');
     });
   });
-  var rowsEl = document.getElementById('stock-rows'), tplEl = document.getElementById('row-tpl'), statusEl = document.getElementById('status-text'), moreEl = document.getElementById('load-more');
+  var el = function (id) { return document.getElementById(id); };
+  var rowsEl = el('stock-rows'), tplEl = el('row-tpl'), statusEl = el('stock-status');
   var API = 'https://api.montramarkets.xyz';
   var get = function (path) { return fetch(API + path).then(function (r) { return r.json(); }); };
   var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
   var fill = function (t, o) { return t.replace(/__([A-Z0-9]+)__/g, function (m, k) { return k in o ? esc(o[k]) : ''; }); };
   var big = function (n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n >= 100 ? n.toFixed(0) : n.toFixed(2); };
   if (rowsEl && tplEl) {
-    var tpl = tplEl.innerHTML, all = null, total = 0, limit = 16, sort = 'trending';
-    var tabEls = [].slice.call(document.querySelectorAll('[data-sort]'));
+    var tpl = tplEl.innerHTML, all = null, pages = 1, page = 1, sort = 'trending';
+    var tabEls = [].slice.call(document.querySelectorAll('[data-sort]')), prevEl = el('pg-prev'), nextEl = el('pg-next'), numEl = el('pg-num');
     var px = function (p) { return !(p > 0) ? '\u2014' : '$' + (p >= 1 ? p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : p.toFixed(Math.min(12, 3 - Math.floor(Math.log10(p))))); };
     var view = function (t) {
       var c = t.change24hPct, ok = typeof c === 'number', img = typeof t.imageUrl === 'string' && t.imageUrl.indexOf('https://') === 0;
@@ -153,63 +153,76 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
         CHG: ok ? (c >= 0 ? '\u25B2 +' : '\u25BC ') + c.toFixed(2) + '%' : '', CHGCOLOR: ok && c < 0 ? '#C0283B' : '#0F7A55' };
     };
     var render = function () {
-      rowsEl.innerHTML = (all || []).slice(0, limit).map(function (t) { return fill(tpl, view(t)); }).join('');
-      if (moreEl) moreEl.style.display = total > limit ? 'block' : 'none';
+      rowsEl.innerHTML = (all || []).map(function (t) { return fill(tpl, view(t)); }).join('');
+      if (numEl) numEl.textContent = 'Page ' + page;
+      if (prevEl) prevEl.style.opacity = page > 1 ? '1' : '.4';
+      if (nextEl) nextEl.style.opacity = page < pages ? '1' : '.4';
       tabEls.forEach(function (b) {
         var on = b.getAttribute('data-sort') === sort;
         b.style.background = on ? '#12112E' : 'rgba(255,255,255,.5)'; b.style.color = on ? '#fff' : '#4A2FBF'; b.setAttribute('aria-pressed', String(on));
       });
     };
     var load = function () {
-      var want = sort, pages = Math.min(5, Math.ceil(limit / 100)), reqs = [];
-      for (var i = 1; i <= pages; i++) reqs.push(get('/api/tokens?sort=' + want + '&limit=100&page=' + i));
-      Promise.all(reqs).then(function (res) {
-        if (want !== sort) return;
-        all = res.reduce(function (a, d) { return a.concat(d.tokens || []); }, []);
-        total = Math.min(Number(res[0].total) || all.length, 500);
-        if (statusEl) statusEl.textContent = 'Live';
+      var wantSort = sort, wantPage = page;
+      get('/api/tokens?sort=' + wantSort + '&limit=16&page=' + wantPage).then(function (d) {
+        if (wantSort !== sort || wantPage !== page) return;
+        all = d.tokens || [];
+        pages = Number(d.pages) || Math.ceil((Number(d.total) || 0) / 16) || 1;
+        if (statusEl) statusEl.textContent = '';
         render();
-      }).catch(function () { if (!all && statusEl) statusEl.textContent = 'Could not load live prices'; });
+      }).catch(function () { if (!all && statusEl) statusEl.textContent = 'Could not load prices'; });
+    };
+    var go = function (n) {
+      if (n < 1 || n > pages || n === page) return;
+      page = n;
+      if (statusEl) statusEl.textContent = 'Loading\u2026';
+      render(); load();
     };
     tabEls.forEach(function (b) { b.addEventListener('click', function () {
-      sort = b.getAttribute('data-sort'); limit = 16; all = null; total = 0;
+      sort = b.getAttribute('data-sort'); page = 1; pages = 1; all = null;
       if (statusEl) statusEl.textContent = 'Loading\u2026';
       render(); load();
     }); });
-    if (moreEl) moreEl.addEventListener('click', function () { limit += 16; render(); load(); });
+    if (prevEl) prevEl.addEventListener('click', function () { go(page - 1); });
+    if (nextEl) nextEl.addEventListener('click', function () { go(page + 1); });
     load();
     setInterval(load, 30000);
   }
-  var actRows = document.getElementById('act-rows'), actTplEl = document.getElementById('act-tpl');
+  var actRows = el('act-rows'), actTplEl = el('act-tpl');
   if (actRows && actTplEl) {
-    // Set the Quantum token's contract address after launch, and the wallet that performs buybacks (its buys are labelled Buyback).
-    var TOKEN = { address: '', buybackWallet: '' };
-    var qAddr = new URLSearchParams(location.search).get('token');
-    var addr = /^0x[0-9a-fA-F]{40}$/.test(qAddr || '') ? qAddr : TOKEN.address, bbw = String(TOKEN.buybackWallet || '').toLowerCase();
-    var actTpl = actTplEl.innerHTML, got = false;
-    var el = function (id) { return document.getElementById(id); };
+    var actTpl = actTplEl.innerHTML, got = false, QUOTE = 'KNTQ';
     var ago = function (t) { var m = Math.max(0, (Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? Math.floor(m) + 'm ago' : m < 1440 ? Math.floor(m / 60) + 'h ago' : Math.floor(m / 1440) + 'd ago'; };
-    var loadAct = function () {
-      Promise.all([get('/api/tokens/' + addr), get('/api/tokens/' + addr + '/trades?limit=20')]).then(function (res) {
-        var tok = res[0].token || res[0], trades = res[1].trades || [], q = tok.quote || {}, tsym = String(tok.symbol || '').slice(0, 14);
-        var supply = Number(tok.supply) / 1e18, burned = Number(tok.burned || 0) / 1e18, bought = 0;
-        actRows.innerHTML = trades.map(function (t) {
-          var amt = Number(t.tokenAmount) / 1e18, qa = Number(t.quoteAmount) / Math.pow(10, q.decimals || 18), who = String(t.sender || '');
-          var bb = t.isBuy && bbw && who.toLowerCase() === bbw;
-          if (bb) bought += amt;
-          return fill(actTpl, { KIND: bb ? 'Buyback' : t.isBuy ? 'Buy' : 'Sell', BG: bb ? '#E4DCFF' : t.isBuy ? '#D8F3E7' : '#FCDDE2', FG: bb ? '#4A2FBF' : t.isBuy ? '#0B6B4A' : '#A81E33',
-            AMOUNT: big(amt) + ' ' + tsym, WHO: who.slice(0, 6) + '\u2026' + who.slice(-4), VALUE: q.usd ? '$' + big(qa * q.usd) : big(qa) + ' ' + (q.symbol || ''), AGO: ago(Number(t.t)) });
+    var loadTrades = function () {
+      get('/api/swaps/recent?limit=20').then(function (d) {
+        var swaps = d.swaps || [];
+        actRows.innerHTML = swaps.map(function (w) {
+          var i = w['in'] || {}, o = w.out || {}, buy = i.symbol === QUOTE, sell = !buy && o.symbol === QUOTE, leg = buy ? o : i, who = String(w.trader || '');
+          var amt = Number(leg.amount) / Math.pow(10, leg.decimals || 18);
+          return fill(actTpl, { KIND: buy ? 'Buy' : sell ? 'Sell' : 'Swap', BG: buy ? '#D8F3E7' : sell ? '#FCDDE2' : '#E4DCFF', FG: buy ? '#0B6B4A' : sell ? '#A81E33' : '#4A2FBF',
+            AMOUNT: big(amt) + ' ' + String(leg.symbol || '').slice(0, 14), WHO: who.slice(0, 6) + '\u2026' + who.slice(-4),
+            VALUE: typeof w.usd === 'number' ? '$' + big(w.usd) : '\u2014', AGO: ago(Number(w.at)) });
         }).join('');
         got = true;
-        el('act-empty').style.display = trades.length ? 'none' : 'block';
-        el('act-burned').textContent = big(burned) + ' ' + tsym;
-        el('act-pct').textContent = supply > 0 ? (burned / supply * 100).toFixed(2) + '%' : '\u2014';
-        el('act-bb').textContent = bbw ? big(bought) + ' ' + tsym : '\u2014';
-        el('act-status').textContent = 'Live';
-      }).catch(function () { if (!got) el('act-status').textContent = 'Could not load activity'; });
+        el('act-empty').style.display = swaps.length ? 'none' : 'block';
+        el('act-status').textContent = '';
+      }).catch(function () { if (!got) el('act-status').textContent = 'Could not load trades'; });
     };
-    if (addr) { el('act-status').textContent = 'Loading\u2026'; loadAct(); setInterval(loadAct, 30000); }
+    loadTrades();
+    setInterval(loadTrades, 30000);
   }
+  var walletBtns = [].slice.call(document.querySelectorAll('[data-wallet]')), walletMsg = el('wallet-msg'), wallet = null;
+  var showWallet = function (msg) {
+    walletBtns.forEach(function (b) { var l = b.querySelector('[data-wl]'); if (l) l.textContent = wallet ? wallet.slice(0, 6) + '\u2026' + wallet.slice(-4) : 'Connect wallet'; });
+    if (walletMsg) walletMsg.textContent = msg || '';
+  };
+  walletBtns.forEach(function (b) { b.addEventListener('click', function () {
+    if (wallet) { wallet = null; showWallet(''); return; }
+    var eth = window.ethereum;
+    if (!eth) { showWallet('No wallet found. Open this page in a wallet browser.'); return; }
+    eth.request({ method: 'eth_requestAccounts' })
+      .then(function (a) { wallet = String(a[0] || '') || null; showWallet(''); })
+      .catch(function () { showWallet('Wallet connection was cancelled.'); });
+  }); });
   var form = document.getElementById('newsletter');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
