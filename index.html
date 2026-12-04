@@ -51,6 +51,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <section id="features" class="rise" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; color: #15133A">
 <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="flex: 999 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15">What a GPU costs, across clouds</h2>
+<p style="margin: 0 0 6px; max-width: 640px; font-size: 15px; line-height: 1.5; color: #4A4770">On-demand prices per GPU hour from many providers, in one table. Pick a GPU and its live per-cloud offers appear below.</p>
 <div id="stock-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Loading…</div>
 <div role="group" aria-label="Filter GPUs" style="display: flex; flex-wrap: wrap; gap: 8px">
 
@@ -66,11 +68,11 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5C85; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.55)"><span>GPU</span><span>Cheapest · per hour</span></div>
 <div id="stock-rows" style="display: flex; flex-direction: column; min-height: 420px">
 <template id="row-tpl">
-<div style="display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.55)">
+<button type="button" data-gpu="__ID__" aria-pressed="__ON__" style="display: flex; width: 100%; align-items: center; gap: 12px; padding: 9px 8px; border: 0; border-bottom: 1px solid rgba(255,255,255,.55); border-radius: 10px; background: __ROWBG__; color: inherit; font: inherit; text-align: left; cursor: pointer">
 <span style="flex: none; width: 36px; height: 36px; border-radius: 12px; background: __BADGEBG__; color: __BADGEFG__; display: grid; place-items: center; font-weight: 700; font-size: 11px; letter-spacing: .02em">__VENDOR__</span>
 <div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__NAME__</div><div style="font-size: 12px; color: #5F5C85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">__SUB__</div></div>
 <div style="text-align: right; font-variant-numeric: tabular-nums"><div style="font-weight: 600; font-size: 14px">__PRICE__</div><div style="font-size: 12px; color: #5F5C85">__NOTE__</div></div>
-</div>
+</button>
 </template>
 </div>
 <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px">
@@ -78,7 +80,19 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <span id="pg-num" style="font-size: 14px; font-weight: 600; color: #4A2FBF; min-width: 64px; text-align: center">Page 1</span>
 <button type="button" id="pg-next" aria-label="Next page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">→</button>
 </div>
-<p style="margin: 6px 4px 0; font-size: 12px; color: #4A4770">Prices: <a href="https://unitedcompute.ai" style="color: #4A2FBF; text-decoration: underline">United Compute</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #4A2FBF; text-decoration: underline">CC BY 4.0</a>. USD per GPU-hour, excluding VAT, on-demand single-GPU offers in stock.</p>
+<div id="offers" style="margin-top: 18px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 500">Live offers: <span id="offer-gpu">—</span></h3><span id="offer-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Loading…</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5C85; padding: 8px 4px 6px; border-bottom: 1px solid rgba(255,255,255,.55)"><span>Cloud</span><span>Per GPU hour</span></div>
+<div id="offer-rows" style="display: flex; flex-direction: column">
+<template id="offer-tpl">
+<div style="display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.55)">
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__CLOUD__</div><div style="font-size: 12px; color: #5F5C85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">__WHERE__</div></div>
+<div style="text-align: right; font-variant-numeric: tabular-nums"><div style="font-weight: 600; font-size: 14px">__PRICE__</div><div style="font-size: 12px; color: #5F5C85">__STOCK__</div></div>
+</div>
+</template>
+</div>
+</div>
+<p style="margin: 6px 4px 0; font-size: 12px; color: #4A4770">Prices: <a href="https://unitedcompute.ai" style="color: #4A2FBF; text-decoration: underline">United Compute</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #4A2FBF; text-decoration: underline">CC BY 4.0</a>. USD per GPU-hour, excluding VAT, on-demand single-GPU offers in stock, refreshed every minute.</p>
 </div>
 </div>
 </section>
@@ -129,7 +143,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
   var fill = function (t, o) { return t.replace(/__([A-Z0-9]+)__/g, function (m, k) { return k in o ? esc(o[k]) : ''; }); };
   var big = function (n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n >= 100 ? n.toFixed(0) : n.toFixed(2); };
   if (rowsEl && tplEl) {
-    var tpl = tplEl.innerHTML, gpus = null, page = 1, sort = 'all', got = false;
+    var tpl = tplEl.innerHTML, gpus = null, page = 1, sort = 'all', got = false, sel = null;
+    var offerRows = el('offer-rows'), offerTpl = el('offer-tpl') ? el('offer-tpl').innerHTML : '', offerStatus = el('offer-status'), offerGpu = el('offer-gpu');
     var tabEls = [].slice.call(document.querySelectorAll('[data-sort]')), prevEl = el('pg-prev'), nextEl = el('pg-next'), numEl = el('pg-num'), sumEl = el('gpu-summary');
     var usd = function (p) { return '$' + (p >= 1 ? p.toFixed(2) : p.toFixed(3).replace(/0$/, '')); };
     var key = function (g) { return sort === 'spot' ? g.cheapest_spot_price_per_hour : sort === 'datacenter' ? g.cheapest_datacenter_price_per_hour : g.cheapest_price_per_hour; };
@@ -137,6 +152,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       var amd = String(g.vendor || '').toUpperCase() === 'AMD', n = Number(g.providers_in_stock) || 0, spot = sort === 'spot';
       return { VENDOR: amd ? 'AMD' : 'NV', BADGEBG: amd ? '#FCDDE2' : '#DDF2D0', BADGEFG: amd ? '#A81E33' : '#2F6B12',
         NAME: String(g.name || g.id || '').slice(0, 32), SUB: (g.vram_gb ? g.vram_gb + ' GB · ' : '') + n + (n === 1 ? ' cloud' : ' clouds') + ' in stock',
+        ID: g.id, ON: String(g.id === sel), ROWBG: g.id === sel ? 'rgba(255,255,255,.55)' : 'transparent',
         PRICE: usd(key(g)) + '/hr', NOTE: spot ? 'spot' : g.cheapest_spot_price_per_hour > 0 ? 'spot ' + usd(g.cheapest_spot_price_per_hour) : '' };
     };
     var render = function () {
@@ -159,12 +175,39 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       }
       return pages;
     };
+    var loadOffers = function () {
+      var g = (gpus || []).filter(function (x) { return x.id === sel; })[0];
+      if (!g || !offerRows) return;
+      var want = g.id;
+      if (offerGpu) offerGpu.textContent = String(g.name || g.id);
+      fetch('https://unitedcompute.ai/api/v1/offers?gpu=' + encodeURIComponent(g.name || g.id) + '&limit=100').then(function (r) { return r.json(); }).then(function (d) {
+        if (sel !== want) return;
+        var rows = (d.offers || []).filter(function (o) { return o && o.gpu_id === want && o.price_per_hour > 0 && (o.gpu_count || 1) === 1; })
+          .sort(function (a, b) { return a.price_per_hour - b.price_per_hour; }).slice(0, 12);
+        offerRows.innerHTML = rows.map(function (o) {
+          var r = (o.regions || [])[0] || {}, lvl = String(o.stock_level || '');
+          return fill(offerTpl, { CLOUD: String(o.provider_name || o.provider_id || '').slice(0, 32),
+            WHERE: (o.cloud_type === 'community' ? 'Community' : 'Data center') + (r.location ? ' · ' + String(r.location).slice(0, 40) : '') + ((o.regions || []).length > 1 ? ' +' + (o.regions.length - 1) + ' more' : ''),
+            PRICE: usd(o.price_per_hour) + '/hr', STOCK: lvl ? lvl.charAt(0).toUpperCase() + lvl.slice(1) + ' stock' : 'In stock' });
+        }).join('');
+        if (offerStatus) offerStatus.textContent = rows.length ? '' : 'No in-stock offers right now.';
+      }).catch(function () { if (sel === want && offerStatus) offerStatus.textContent = 'Could not load offers'; });
+    };
+    rowsEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-gpu]') : null;
+      if (!b || b.getAttribute('data-gpu') === sel) return;
+      sel = b.getAttribute('data-gpu');
+      if (offerRows) offerRows.innerHTML = '';
+      if (offerStatus) offerStatus.textContent = 'Loading…';
+      render(); loadOffers();
+    });
     var load = function () {
       fetch('https://unitedcompute.ai/api/v1/gpus').then(function (r) { return r.json(); }).then(function (d) {
         gpus = (d.gpus || []).filter(function (g) { return g && g.cheapest_price_per_hour > 0; });
+        if (!sel || !gpus.some(function (g) { return g.id === sel; })) sel = ((gpus.filter(function (g) { return g.id === 'h100-sxm-80gb'; })[0] || gpus[0] || {}).id) || null;
         got = true;
         if (statusEl) statusEl.textContent = '';
-        render();
+        render(); loadOffers();
       }).catch(function () { if (!got && statusEl) statusEl.textContent = 'Could not load GPU prices'; });
     };
     tabEls.forEach(function (b) { b.addEventListener('click', function () { sort = b.getAttribute('data-sort'); page = 1; render(); }); });
