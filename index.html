@@ -200,9 +200,9 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
         var swaps = (d.swaps || []).slice(0, 6);
         busy = false;
         actRows.innerHTML = swaps.map(function (w) {
-          var i = w['in'] || {}, o = w.out || {}, buy = i.symbol === QUOTE, sell = !buy && o.symbol === QUOTE, leg = buy ? o : i, who = String(w.trader || '');
+          var i = w['in'] || {}, o = w.out || {}, buy = i.symbol === QUOTE, leg = buy ? o : i, who = String(w.trader || '');
           var amt = Number(leg.amount) / Math.pow(10, leg.decimals || 18);
-          return fill(actTpl, { KIND: buy ? 'Buy' : sell ? 'Sell' : 'Swap', BG: buy ? '#D8F3E7' : sell ? '#FCDDE2' : '#E4DCFF', FG: buy ? '#0B6B4A' : sell ? '#A81E33' : '#4A2FBF',
+          return fill(actTpl, { KIND: buy ? 'Buy' : 'Sell', BG: buy ? '#0B7A52' : '#C0283B', FG: '#fff',
             AMOUNT: big(amt) + ' ' + String(leg.symbol || '').slice(0, 14), WHO: who.slice(0, 6) + '\u2026' + who.slice(-4),
             VALUE: typeof w.usd === 'number' ? '$' + big(w.usd) : '\u2014', AGO: ago(Number(w.at)) });
         }).join('');
