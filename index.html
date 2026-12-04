@@ -38,7 +38,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <h1 style="margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.05; letter-spacing: -.02em">Every GPU cloud,<br>one price list,<br><span style="background: linear-gradient(90deg, #F58FB0, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent">live.</span></h1>
 <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum compares live rental prices for GPUs across cloud providers, so you see the cheapest hour before you rent.</p>
 <p id="gpu-summary" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 500; color: #fff"></p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer; padding: 0 24px"><b data-wl style="font-weight: 500">Connect wallet</b></button></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><a href="#features" class="btn" style="padding: 0 24px">Compare GPU prices →</a>
+<button type="button" id="agent-btn" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Connect an agent</button></div>
 <div id="wallet-msg" aria-live="polite" style="font-size: 14px; min-height: 20px; color: rgba(255,255,255,.9)"></div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0"><img src="hero-mobile.jpg" alt="" style="display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%); mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%)"></div>
@@ -172,6 +173,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
     load();
     setInterval(load, 60000);
   }
+  var agentBtn = el('agent-btn');
+  if (agentBtn) agentBtn.addEventListener('click', function () { var m = el('wallet-msg'); if (m) m.textContent = 'Agent connections are coming soon.'; });
   // Wallet: never connects on page load. Connecting takes two approvals: the connection request, then a signed message.
   var walletBtns = [].slice.call(document.querySelectorAll('[data-wallet]')), walletMsg = el('wallet-msg'), wallet = null, connecting = false;
   var showWallet = function (msg) {
