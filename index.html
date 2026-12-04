@@ -82,16 +82,14 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <section id="features" class="rise" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; color: #15133A">
 <div style="flex: 1 1 370px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 30px 26px; border-radius: 28px; box-sizing: border-box; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="font-size: 12px; font-weight: 600; letter-spacing: .12em; color: #5B3FD0">KING TOKENS</div>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12">King tokens unlock as we <em style="color: #6A45E0">grow</em>.</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4770">The top 8 Elysium tokens by market cap. Each one opens automatically when our token reaches its market cap milestone.</p>
-<div id="mc-text" aria-live="polite" style="font-size: 13px; font-weight: 600; color: #4A2FBF; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.6); align-self: flex-start">Token not launched yet · all 8 locked</div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12">The <em style="color: #6A45E0">king</em> tokens of Elysium.</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4770">The top trending tokens on Elysium right now.</p>
 <div id="lock-rows" style="display: flex; flex-direction: column; gap: 8px; min-height: 200px">
 <template id="lock-tpl">
-<div data-lock="__SYM__" data-at="__AT__" style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7)">
-<span style="position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #E9E2FF; color: #4A2FBF; display: grid; place-items: center; font-weight: 600; font-size: 13px; overflow: hidden">__LETTER__<img data-role="logo" src="__LOGO__" alt="" onerror="this.style.display=&#39;none&#39;" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; display: __LOGODISP__; filter: __FILTER__"></span>
-<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__SYM__ <span style="font-weight: 400; color: #5F5C85">__NAME__</span></div><div data-role="sub" style="font-size: 12px; color: #5F5C85">__SUB__</div></div>
-<span data-role="lock" role="img" aria-label="Locked" style="display: __LOCKDISP__; color: #5B3FD0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-<div data-role="open" style="display: __OPENDISP__; text-align: right; font-variant-numeric: tabular-nums"><div data-role="price" style="font-weight: 600; font-size: 14px">__PRICE__</div><div data-role="chg" style="font-size: 12px; font-weight: 600; color: __CHGCOLOR__">__CHG__</div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.7)">
+<span style="position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #E9E2FF; color: #4A2FBF; display: grid; place-items: center; font-weight: 600; font-size: 13px; overflow: hidden">__LETTER__<img src="__LOGO__" alt="" onerror="this.style.display=&#39;none&#39;" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; display: __LOGODISP__"></span>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__SYM__ <span style="font-weight: 400; color: #5F5C85">__NAME__</span></div><div style="font-size: 12px; color: #5F5C85">__SUB__</div></div>
+<div style="text-align: right; font-variant-numeric: tabular-nums"><div style="font-weight: 600; font-size: 14px">__PRICE__</div><div style="font-size: 12px; font-weight: 600; color: __CHGCOLOR__">__CHG__</div></div>
 </div>
 </template>
 </div>
@@ -100,6 +98,17 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="flex: 999 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="font-size: 22px; font-weight: 500">Elysium tokens</div><div id="stock-status" aria-live="polite" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4770"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #0F7A55"></span><span id="status-text">Loading…</span></div></div>
+<div role="group" aria-label="Sort tokens" style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<button type="button" data-sort="trending" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: #12112E; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Trending</button>
+
+<button type="button" data-sort="new" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">New</button>
+
+<button type="button" data-sort="mcap" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Market cap</button>
+
+<button type="button" data-sort="graduated" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Graduated</button>
+
+</div>
 <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5C85; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.55)"><span>Asset</span><span>Price · 24h</span></div>
 <div id="stock-rows" style="display: flex; flex-direction: column; min-height: 420px">
 <template id="row-tpl">
@@ -169,59 +178,52 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
     });
   });
   var rowsEl = document.getElementById('stock-rows'), tplEl = document.getElementById('row-tpl'), statusEl = document.getElementById('status-text');
-  var lockRowsEl = document.getElementById('lock-rows'), lockTplEl = document.getElementById('lock-tpl'), mcEl = document.getElementById('mc-text'), moreEl = document.getElementById('load-more');
-  if (rowsEl && tplEl && lockRowsEl && lockTplEl) {
-    // Set the token's contract address after launch; its market cap is then read from Montra.
-    var TOKEN = { address: '' };
-    var TIERS = [15000, 30000, 50000, 75000, 100000, 150000, 250000, 500000];
+  var kingEl = document.getElementById('lock-rows'), kingTplEl = document.getElementById('lock-tpl'), moreEl = document.getElementById('load-more');
+  if (rowsEl && tplEl && kingEl && kingTplEl) {
     var API = 'https://api.montramarkets.xyz';
-    var tpl = tplEl.innerHTML, lockTpl = lockTplEl.innerHTML, all = null, total = 0, limit = 16, mc = null;
+    var tpl = tplEl.innerHTML, kingTpl = kingTplEl.innerHTML, all = null, kings = null, total = 0, limit = 16, sort = 'trending';
+    var tabEls = [].slice.call(document.querySelectorAll('[data-sort]'));
     var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
     var fill = function (t, o) { return t.replace(/__([A-Z0-9]+)__/g, function (m, k) { return k in o ? esc(o[k]) : ''; }); };
     var big = function (n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(0); };
     var px = function (p) { return !(p > 0) ? '\u2014' : '$' + (p >= 1 ? p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : p.toFixed(Math.min(12, 3 - Math.floor(Math.log10(p))))); };
-    var view = function (t) {
+    var view = function (t, king) {
       var c = t.change24hPct, ok = typeof c === 'number', img = typeof t.imageUrl === 'string' && t.imageUrl.indexOf('https://') === 0;
-      var sym = String(t.symbol || '?').slice(0, 14);
-      return { SYM: sym, NAME: 'MC $' + big(Number(t.marketCapUsd) || 0) + ' \u00B7 ' + String(t.name || '').slice(0, 28), LETTER: sym.charAt(0).toUpperCase(),
+      var sym = String(t.symbol || '?').slice(0, 14), mc = 'MC $' + big(Number(t.marketCapUsd) || 0), nm = String(t.name || '').slice(0, 28);
+      return { SYM: sym, NAME: king ? nm : mc + ' \u00B7 ' + nm, SUB: mc, LETTER: sym.charAt(0).toUpperCase(),
         LOGO: img ? t.imageUrl : '', LOGODISP: img ? 'block' : 'none', PRICE: px(Number(t.priceUsd)),
         CHG: ok ? (c >= 0 ? '\u25B2 +' : '\u25BC ') + c.toFixed(2) + '%' : '', CHGCOLOR: ok && c < 0 ? '#C0283B' : '#0F7A55' };
     };
     var render = function () {
-      if (!all) return;
-      var opened = 0;
-      lockRowsEl.innerHTML = all.slice(0, 8).map(function (t, i) {
-        var v = view(t), open = mc !== null && mc >= TIERS[i];
-        if (open) opened++;
-        v.NAME = String(t.name || '').slice(0, 28); v.AT = TIERS[i]; v.FILTER = open ? 'none' : 'grayscale(1) opacity(.45)';
-        v.SUB = open ? 'Unlocked' : 'Unlocks at $' + TIERS[i] / 1000 + 'K market cap'; v.LOCKDISP = open ? 'none' : 'grid'; v.OPENDISP = open ? 'block' : 'none';
-        return fill(lockTpl, v);
-      }).join('');
-      rowsEl.innerHTML = all.slice(8, 8 + limit).map(function (t) { return fill(tpl, view(t)); }).join('');
-      if (moreEl) moreEl.style.display = total > 8 + limit ? 'block' : 'none';
-      if (mcEl) mcEl.textContent = mc === null ? 'Token not launched yet \u00B7 all 8 locked' : 'Market cap $' + big(mc) + ' \u00B7 ' + opened + ' of 8 unlocked';
+      if (kings) kingEl.innerHTML = kings.map(function (t) { return fill(kingTpl, view(t, true)); }).join('');
+      rowsEl.innerHTML = (all || []).slice(0, limit).map(function (t) { return fill(tpl, view(t, false)); }).join('');
+      if (moreEl) moreEl.style.display = total > limit ? 'block' : 'none';
+      tabEls.forEach(function (b) {
+        var on = b.getAttribute('data-sort') === sort;
+        b.style.background = on ? '#12112E' : 'rgba(255,255,255,.5)'; b.style.color = on ? '#fff' : '#4A2FBF'; b.setAttribute('aria-pressed', String(on));
+      });
     };
+    var get = function (q) { return fetch(API + '/api/tokens?' + q).then(function (r) { return r.json(); }); };
     var load = function () {
-      var pages = Math.min(5, Math.ceil((8 + limit) / 100)), reqs = [];
-      for (var i = 1; i <= pages; i++) reqs.push(fetch(API + '/api/tokens?sort=mcap&limit=100&page=' + i).then(function (r) { return r.json(); }));
+      var want = sort, pages = Math.min(5, Math.ceil(limit / 100)), reqs = [get('sort=trending&limit=8')];
+      for (var i = 1; i <= pages; i++) reqs.push(get('sort=' + want + '&limit=100&page=' + i));
       Promise.all(reqs).then(function (res) {
-        all = res.reduce(function (a, d) { return a.concat(d.tokens || []); }, []);
-        total = Math.min(Number(res[0].total) || all.length, 500);
+        if (want !== sort) return;
+        kings = res[0].tokens || [];
+        all = res.slice(1).reduce(function (a, d) { return a.concat(d.tokens || []); }, []);
+        total = Math.min(Number(res[1].total) || all.length, 500);
         if (statusEl) statusEl.textContent = 'Live';
         render();
       }).catch(function () { if (!all && statusEl) statusEl.textContent = 'Could not load live prices'; });
     };
-    var loadMc = function () {
-      var test = new URLSearchParams(location.search).get('mc');
-      if (test !== null && test !== '' && !isNaN(Number(test))) { mc = Number(test); render(); return; }
-      if (!TOKEN.address) return;
-      fetch(API + '/api/tokens/' + TOKEN.address).then(function (r) { return r.json(); })
-        .then(function (d) { var v = Number((d.token || d).marketCapUsd); if (!isNaN(v)) { mc = v; render(); } })
-        .catch(function () {});
-    };
+    tabEls.forEach(function (b) { b.addEventListener('click', function () {
+      sort = b.getAttribute('data-sort'); limit = 16; all = null; total = 0;
+      if (statusEl) statusEl.textContent = 'Loading\u2026';
+      render(); load();
+    }); });
     if (moreEl) moreEl.addEventListener('click', function () { limit += 16; render(); load(); });
-    load(); loadMc();
-    setInterval(function () { load(); loadMc(); }, 30000);
+    load();
+    setInterval(load, 30000);
   }
   var form = document.getElementById('newsletter');
   if (form) form.addEventListener('submit', function (e) {
