@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
 <style>
+html{background:#2A1B7A}
 body{margin:0;font-family:Outfit,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 .glass{background:rgba(255,255,255,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 40px rgba(30,15,90,.18)}
@@ -29,10 +30,16 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <body>
 <div id="top" style="min-height: 100vh; background: linear-gradient(165deg, #2A1B7A 0%, #4B2FB8 22%, #A866CF 44%, #F29CC8 64%, #FFB38A 84%, #FFD2B0 100%); color: #fff; overflow: hidden">
 <div style="max-width: 1200px; margin: 0 auto; padding: 22px 20px 0">
-<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+<nav style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 500; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</a>
-<button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer; padding: 0 24px"><b data-wl style="font-weight: 500">Connect wallet</b></button>
+<button type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel" style="display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); color: #fff; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav>
+<div id="menu-panel" style="display: none; flex-direction: column; gap: 2px; margin-top: 12px; padding: 10px; border-radius: 22px; background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 20px 50px rgba(30,15,90,.25)">
+<a href="#top" data-go="home" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Home</a>
+<a href="#gpus" data-go="gpus" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">GPU prices</a>
+<a href="#market" data-go="market" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Market prices</a>
+<a href="#features" data-go="features" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Live offers by cloud</a>
+</div>
 <div data-view="home" style="display: block">
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 44px">
 <div class="rise" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
@@ -61,20 +68,31 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <section id="market" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 24px; font-weight: 500">Market prices</h2>
 <p style="margin: 0 0 6px; max-width: 680px; font-size: 15px; line-height: 1.5; color: #4A4770">Lowest, median and highest listed price for each GPU type this week. These are market figures, not offers from Quantum. The provider sets the final cost when you provision.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 4px">
+<label for="wk-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search GPU</label>
+<input id="wk-search" type="search" placeholder="Search GPU, e.g. H100" value="" style="flex: 1 1 260px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px">
+<label for="wk-sort" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Sort</label>
+<select id="wk-sort" style="flex: 0 1 240px; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px">
+<option value="low">Sort: lowest price</option>
+<option value="med">Sort: median price</option>
+<option value="high">Sort: highest price</option>
+<option value="providers">Sort: most providers</option>
+<option value="name">Sort: name</option>
+</select>
+</div>
 <div id="wk-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Loading…</div>
-<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #5F5C85; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.55)"><span>GPU</span><span>Low · Median · High, per hour</span></div>
-<div id="wk-rows" style="display: flex; flex-direction: column; min-height: 200px">
+<div id="wk-rows" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px">
 <template id="wk-tpl">
-<div style="display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.55)">
-<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__NAME__</div><div style="font-size: 12px; color: #5F5C85">__SUB__</div></div>
-<div style="display: flex; gap: 14px; text-align: right; font-variant-numeric: tabular-nums; font-size: 13px"><div><div style="font-size: 11px; color: #5F5C85">Low</div><div style="font-weight: 600">__LOW__</div></div><div><div style="font-size: 11px; color: #5F5C85">Median</div><div style="font-weight: 600">__MED__</div></div><div><div style="font-size: 11px; color: #5F5C85">High</div><div style="font-weight: 600">__HIGH__</div></div></div>
+<div style="padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-bottom: 6px"><span style="font-size: 19px; font-weight: 700">__NAME__</span><span style="font-size: 14px; color: #4A4770">__FULL__</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; font-variant-numeric: tabular-nums"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #15133A; font-weight: 700">Lowest</span><span style="font-weight: 700">__LOW__</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; font-variant-numeric: tabular-nums"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px">Median</span><span>__MED__</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; font-variant-numeric: tabular-nums"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px">Highest</span><span>__HIGH__</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; font-variant-numeric: tabular-nums"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px">Spread</span><span>__SPREAD__ <span style="color: #5F5C85; font-size: 13px">highest vs lowest</span></span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; font-variant-numeric: tabular-nums"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px">Providers</span><span>__PROVIDERS__</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 15px; font-variant-numeric: tabular-nums"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px">Offers</span><span>__OFFERS__</span></div>
 </div>
 </template>
-</div>
-<div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px">
-<button type="button" id="wk-prev" aria-label="Previous page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">←</button>
-<span id="wk-num" style="font-size: 14px; font-weight: 600; color: #4A2FBF; min-width: 64px; text-align: center">Page 1</span>
-<button type="button" id="wk-next" aria-label="Next page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">→</button>
 </div>
 <p style="margin: 6px 4px 0; font-size: 12px; color: #4A4770">Data: <a href="https://getdeploying.com/gpus" style="color: #4A2FBF; text-decoration: underline">GetDeploying, GPU rental price history</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #4A2FBF; text-decoration: underline">CC BY 4.0</a>. On-demand USD per GPU-hour, <span id="wk-date">latest week</span>.</p>
 </section>
@@ -101,11 +119,6 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; border-top: 1px solid rgba(21,19,58,.1); margin-top: 4px; padding-top: 9px"><span style="color: #5F5C85; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #15133A; font-weight: 700">Cloud price</span><span style="font-weight: 700; font-size: 16px">__PRICE__</span></div>
 </div>
 </template>
-</div>
-<div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px">
-<button type="button" id="oc-prev" aria-label="Previous page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">←</button>
-<span id="oc-num" style="font-size: 14px; font-weight: 600; color: #4A2FBF; min-width: 64px; text-align: center">Page 1</span>
-<button type="button" id="oc-next" aria-label="Next page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">→</button>
 </div>
 <p style="margin: 6px 4px 0; font-size: 12px; color: #4A4770">Prices: <a href="https://unitedcompute.ai" style="color: #4A2FBF; text-decoration: underline">United Compute</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #4A2FBF; text-decoration: underline">CC BY 4.0</a>. USD per GPU-hour, excluding VAT, on-demand offers in stock.</p>
 </section>
@@ -177,16 +190,13 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
     var ocRender = function () {
       var pages = Math.max(1, Math.ceil(oc.length / 12));
       if (ocPage > pages) ocPage = pages;
-      ocCards.innerHTML = oc.slice((ocPage - 1) * 12, ocPage * 12).map(function (o) {
+      ocCards.innerHTML = oc.slice(0, ocWant ? 100 : 24).map(function (o) {
         var r = o.regions || [], first = r[0] || {}, lvl = String(o.stock_level || ''), n = Number(o.gpu_count) || 1;
         return fill(ocTpl, { GPU: String(o.gpu_name || o.gpu_id || '').slice(0, 32), COUNT: String(n), VRAM: o.vram_gb ? o.vram_gb + ' GB' : '—',
           CLOUD: String(o.provider_name || o.provider_id || '').slice(0, 28),
           REGION: (first.location || first.id ? String(first.location || first.id).slice(0, 30) : 'Not listed') + (r.length > 1 ? ' +' + (r.length - 1) : ''),
           STOCK: lvl ? lvl.charAt(0).toUpperCase() + lvl.slice(1) : 'In stock', PRICE: usd(o.price_per_hour) + '/hr' });
       }).join('');
-      if (ocNum) ocNum.textContent = 'Page ' + ocPage;
-      if (ocPrev) ocPrev.style.opacity = ocPage > 1 ? '1' : '.4';
-      if (ocNext) ocNext.style.opacity = ocPage < pages ? '1' : '.4';
       return pages;
     };
     var ocLoad = function () {
@@ -202,56 +212,59 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       }).catch(function () { if (!ocGot && ocStatus) ocStatus.textContent = 'Could not load offers'; });
     };
     if (sel) sel.addEventListener('change', function () { ocWant = sel.value; ocPage = 1; oc = []; if (ocStatus) ocStatus.textContent = 'Loading…'; ocRender(); ocLoad(); });
-    if (ocPrev) ocPrev.addEventListener('click', function () { if (ocPage > 1) { ocPage--; ocRender(); } });
-    if (ocNext) ocNext.addEventListener('click', function () { if (ocPage < ocRender()) { ocPage++; ocRender(); } });
     ocLoad();
     setInterval(ocLoad, 60000);
   }
   // Market prices: latest week of on-demand prices per GPU (GetDeploying, CC BY 4.0).
-  // data/gpu-weekly.csv is refreshed daily by .github/workflows/gpu-prices.yml; the live CSV is the fallback.
+  // data/gpu-weekly.csv is read first if the repo has it; the live CSV is the fallback.
   var wkRows = el('wk-rows'), wkTplEl = el('wk-tpl');
   if (wkRows && wkTplEl) {
-    var wkTpl = wkTplEl.innerHTML, wk = [], wkPage = 1, wkStatus = el('wk-status'), wkPrev = el('wk-prev'), wkNext = el('wk-next'), wkNum = el('wk-num'), wkDate = el('wk-date');
-    var usd2 = function (p) { return '$' + (p >= 1 ? p.toFixed(2) : p.toFixed(3).replace(/0$/, '')); };
+    var wkTpl = wkTplEl.innerHTML, wk = [], wkDateTxt = '', wkStatus = el('wk-status'), wkDate = el('wk-date'), wkSearch = el('wk-search'), wkSort = el('wk-sort');
+    var usd3 = function (p) { return !(p > 0) ? '—' : '$' + (p >= 1 ? p.toFixed(2) : p.toFixed(3)); };
     var nice = function (slug) {
       var parts = String(slug || '').split('-'), v = parts.shift();
-      return { vendor: v === 'amd' ? 'AMD' : v === 'intel' ? 'Intel' : 'NVIDIA', name: parts.map(function (w) { return /\d/.test(w) || w.length <= 3 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1); }).join(' ') };
+      return { vendor: v === 'amd' ? 'AMD' : v === 'intel' ? 'Intel' : 'Nvidia', name: parts.map(function (w) { return /\d/.test(w) || w.length <= 3 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1); }).join(' ') };
     };
     var parse = function (txt) {
       var lines = String(txt || '').trim().split(/\r?\n/), head = (lines.shift() || '').split(','), ix = function (k) { return head.indexOf(k); };
       var rows = lines.map(function (l) { return l.split(','); }).filter(function (c) { return c[ix('billing_type')] === 'ON_DEMAND' && !c[ix('reservation_months')]; });
       var last = rows.reduce(function (m, c) { return c[ix('date')] > m ? c[ix('date')] : m; }, '');
       return { date: last, rows: rows.filter(function (c) { return c[ix('date')] === last; }).map(function (c) {
-        return { slug: c[ix('gpu_slug')], low: +c[ix('min_price')], med: +c[ix('median_price')], high: +c[ix('max_price')], providers: +c[ix('provider_count')], offers: +c[ix('offering_count')] };
+        var n = nice(c[ix('gpu_slug')]);
+        return { name: n.name, vendor: n.vendor, low: +c[ix('min_price')], med: +c[ix('median_price')], high: +c[ix('max_price')], providers: +c[ix('provider_count')], offers: +c[ix('offering_count')] };
       }).filter(function (r) { return r.med > 0; }) };
     };
     var wkRender = function () {
-      var pages = Math.max(1, Math.ceil(wk.length / 12));
-      if (wkPage > pages) wkPage = pages;
-      wkRows.innerHTML = wk.slice((wkPage - 1) * 12, wkPage * 12).map(function (r) {
-        var n = nice(r.slug);
-        return fill(wkTpl, { NAME: n.name, SUB: n.vendor + ' · ' + r.providers + (r.providers === 1 ? ' provider' : ' providers') + (r.offers ? ' · ' + r.offers + ' offers' : '') + (r.low > 0 ? ' · ' + (r.high / r.low).toFixed(1) + 'x spread' : ''), LOW: usd2(r.low), MED: usd2(r.med), HIGH: usd2(r.high) });
+      var q = String(wkSearch ? wkSearch.value : '').trim().toLowerCase(), by = wkSort ? wkSort.value : 'low';
+      var list = wk.filter(function (r) { return !q || (r.name + ' ' + r.vendor).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) {
+        return by === 'name' ? a.name.localeCompare(b.name) : by === 'providers' ? b.providers - a.providers : a[by] - b[by];
+      });
+      wkRows.innerHTML = list.map(function (r) {
+        return fill(wkTpl, { NAME: r.name, FULL: r.vendor + ' ' + r.name, LOW: usd3(r.low), MED: usd3(r.med), HIGH: usd3(r.high),
+          SPREAD: r.low > 0 ? (r.high / r.low).toFixed(1) + 'x' : '—', PROVIDERS: String(r.providers || '—'), OFFERS: String(r.offers || '—') });
       }).join('');
-      if (wkNum) wkNum.textContent = 'Page ' + wkPage;
-      if (wkPrev) wkPrev.style.opacity = wkPage > 1 ? '1' : '.4';
-      if (wkNext) wkNext.style.opacity = wkPage < pages ? '1' : '.4';
-      return pages;
+      if (wkStatus && wk.length) wkStatus.textContent = list.length ? 'Week of ' + wkDateTxt + ' · ' + list.length + ' GPU types' : 'No GPU matches that search.';
     };
     var getText = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
     getText('data/gpu-weekly.csv').catch(function () { return getText('https://getdeploying.com/dataset/gpu-prices/weekly.csv'); }).then(function (t) {
       var d = parse(t);
       if (!d.rows.length) throw new Error('empty');
-      wk = d.rows.sort(function (a, b) { return a.med - b.med; });
+      wk = d.rows; wkDateTxt = d.date;
       if (wkDate) wkDate.textContent = 'week of ' + d.date;
-      if (wkStatus) wkStatus.textContent = '';
       wkRender();
     }).catch(function () { if (wkStatus) wkStatus.textContent = 'Weekly market prices are not available yet.'; });
-    if (wkPrev) wkPrev.addEventListener('click', function () { if (wkPage > 1) { wkPage--; wkRender(); } });
-    if (wkNext) wkNext.addEventListener('click', function () { if (wkPage < wkRender()) { wkPage++; wkRender(); } });
+    if (wkSearch) wkSearch.addEventListener('input', wkRender);
+    if (wkSort) wkSort.addEventListener('change', wkRender);
   }
+  // Menu (three-line button)
+  var menuBtn = el('menu-btn'), menuPanel = el('menu-panel');
+  var setMenu = function (open) { if (!menuBtn || !menuPanel) return; menuPanel.style.display = open ? 'flex' : 'none'; menuBtn.setAttribute('aria-expanded', String(open)); };
+  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menuPanel.style.display === 'none'); });
+  [].forEach.call(document.querySelectorAll('[data-go]'), function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   // Two views in one page: #gpus shows GPU prices, anything else shows Home.
   var route = function () {
-    var gp = location.hash === '#gpus';
+    var h = location.hash, gp = h === '#gpus' || h === '#market' || h === '#features';
     [].forEach.call(document.querySelectorAll('[data-view]'), function (v) {
       v.style.display = v.getAttribute('data-view') === 'gpus' ? (gp ? 'flex' : 'none') : (gp ? 'none' : 'block');
     });
@@ -260,7 +273,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       a.style.background = on ? 'rgba(255,255,255,.22)' : 'transparent';
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    var target = h === '#market' || h === '#features' ? el(h.slice(1)) : null;
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', route);
   route();
