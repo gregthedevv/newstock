@@ -39,6 +39,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <a href="#gpus" data-go="gpus" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">GPU prices</a>
 <a href="#market" data-go="market" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Market prices</a>
 <a href="#features" data-go="features" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Live offers by cloud</a>
+<a href="#method" data-go="method" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Data and method</a>
 </div>
 <div data-view="home" style="display: block">
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 44px">
@@ -312,11 +313,17 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
   var menuBtn = el('menu-btn'), menuPanel = el('menu-panel');
   var setMenu = function (open) { if (!menuBtn || !menuPanel) return; menuPanel.style.display = open ? 'flex' : 'none'; menuBtn.setAttribute('aria-expanded', String(open)); };
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menuPanel.style.display === 'none'); });
-  [].forEach.call(document.querySelectorAll('[data-go]'), function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  // Every menu link opens its place. Clicking the link of the hash already shown fires no hashchange, so route again by hand.
+  [].forEach.call(document.querySelectorAll('[data-go], a[href="#gpus"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      setMenu(false);
+      if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+    });
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   // Two views in one page: #gpus shows GPU prices, anything else shows Home.
   var route = function () {
-    var h = location.hash, gp = h === '#gpus' || h === '#market' || h === '#features';
+    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1 }, gp = h === '#gpus' || !!inGpu[h];
     [].forEach.call(document.querySelectorAll('[data-view]'), function (v) {
       v.style.display = v.getAttribute('data-view') === 'gpus' ? (gp ? 'flex' : 'none') : (gp ? 'none' : 'block');
     });
@@ -325,7 +332,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
       a.style.background = on ? 'rgba(255,255,255,.22)' : 'transparent';
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    var target = h === '#market' || h === '#features' ? el(h.slice(1)) : null;
+    var target = inGpu[h] ? el(h.slice(1)) : null;
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', route);
