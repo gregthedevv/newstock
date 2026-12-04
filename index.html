@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum</title>
+<title>Quantum — GPU cloud prices</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -31,13 +31,14 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="max-width: 1200px; margin: 0 auto; padding: 22px 20px 0">
 <nav style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 500; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</a>
-<div class="glass navl" style="display: flex; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 15px"><a href="#features" style="padding: 12px 18px">Tokens</a><a href="#activity" style="padding: 12px 18px">Trades</a></div>
+<div class="glass navl" style="display: flex; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 15px"><a href="#features" style="padding: 12px 18px">GPUs</a><a href="#activity" style="padding: 12px 18px">Trades</a></div>
 <button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer; padding: 0 24px"><b data-wl style="font-weight: 500">Connect wallet</b></button>
 </nav>
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 44px">
 <div class="rise" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<h1 style="margin: 0; font-weight: 300; font-size: clamp(44px, 7vw, 84px); line-height: 1.05; letter-spacing: -.02em">The pulse<br>of Elysium,<br><span style="background: linear-gradient(90deg, #F58FB0, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent">in real time.</span></h1>
-<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum tracks every token on Elysium and keeps a running history of trades.</p>
+<h1 style="margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.05; letter-spacing: -.02em">Every GPU cloud,<br>one price list,<br><span style="background: linear-gradient(90deg, #F58FB0, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent">live.</span></h1>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum compares live rental prices for GPUs across cloud providers, so you see the cheapest hour before you rent.</p>
+<p id="gpu-summary" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 500; color: #fff"></p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer; padding: 0 24px"><b data-wl style="font-weight: 500">Connect wallet</b></button></div>
 <div id="wallet-msg" aria-live="polite" style="font-size: 14px; min-height: 20px; color: rgba(255,255,255,.9)"></div>
 </div>
@@ -51,24 +52,24 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="flex: 999 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <div id="stock-status" aria-live="polite" style="font-size: 13px; color: #4A4770">Loading…</div>
-<div role="group" aria-label="Sort tokens" style="display: flex; flex-wrap: wrap; gap: 8px">
+<div role="group" aria-label="Filter GPUs" style="display: flex; flex-wrap: wrap; gap: 8px">
 
-<button type="button" data-sort="trending" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: #12112E; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Trending</button>
+<button type="button" data-sort="all" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: #12112E; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">All</button>
 
-<button type="button" data-sort="new" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">New</button>
+<button type="button" data-sort="datacenter" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Data center</button>
 
-<button type="button" data-sort="mcap" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Market cap</button>
+<button type="button" data-sort="consumer" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Consumer</button>
 
-<button type="button" data-sort="graduated" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Graduated</button>
+<button type="button" data-sort="spot" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Spot</button>
 
 </div>
-<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5C85; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.55)"><span>Asset</span><span>Price · 24h</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F5C85; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.55)"><span>GPU</span><span>Cheapest · per hour</span></div>
 <div id="stock-rows" style="display: flex; flex-direction: column; min-height: 420px">
 <template id="row-tpl">
 <div style="display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid rgba(255,255,255,.55)">
-<span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #E9E2FF; color: #4A2FBF; display: grid; place-items: center; font-weight: 600; font-size: 14px; overflow: hidden">__LETTER__<img src="__LOGO__" alt="" onerror="this.style.display=&#39;none&#39;" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; display: __LOGODISP__"></span>
-<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__SYM__</div><div style="font-size: 12px; color: #5F5C85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">__NAME__</div></div>
-<div style="text-align: right; font-variant-numeric: tabular-nums"><div style="font-weight: 600; font-size: 14px">__PRICE__</div><div style="font-size: 12px; font-weight: 600; color: __CHGCOLOR__">__CHG__</div></div>
+<span style="flex: none; width: 36px; height: 36px; border-radius: 12px; background: __BADGEBG__; color: __BADGEFG__; display: grid; place-items: center; font-weight: 700; font-size: 11px; letter-spacing: .02em">__VENDOR__</span>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">__NAME__</div><div style="font-size: 12px; color: #5F5C85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">__SUB__</div></div>
+<div style="text-align: right; font-variant-numeric: tabular-nums"><div style="font-weight: 600; font-size: 14px">__PRICE__</div><div style="font-size: 12px; color: #5F5C85">__NOTE__</div></div>
 </div>
 </template>
 </div>
@@ -77,6 +78,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <span id="pg-num" style="font-size: 14px; font-weight: 600; color: #4A2FBF; min-width: 64px; text-align: center">Page 1</span>
 <button type="button" id="pg-next" aria-label="Next page" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.5); color: #4A2FBF; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; opacity: .4">→</button>
 </div>
+<p style="margin: 6px 4px 0; font-size: 12px; color: #4A4770">Prices: <a href="https://unitedcompute.ai" style="color: #4A2FBF; text-decoration: underline">United Compute</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #4A2FBF; text-decoration: underline">CC BY 4.0</a>. USD per GPU-hour, excluding VAT, on-demand single-GPU offers in stock.</p>
 </div>
 </div>
 <div id="activity" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 28px; display: flex; flex-direction: column; gap: 14px; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
@@ -142,18 +144,23 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
   var fill = function (t, o) { return t.replace(/__([A-Z0-9]+)__/g, function (m, k) { return k in o ? esc(o[k]) : ''; }); };
   var big = function (n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n >= 100 ? n.toFixed(0) : n.toFixed(2); };
   if (rowsEl && tplEl) {
-    var tpl = tplEl.innerHTML, all = null, pages = 1, page = 1, sort = 'trending';
-    var tabEls = [].slice.call(document.querySelectorAll('[data-sort]')), prevEl = el('pg-prev'), nextEl = el('pg-next'), numEl = el('pg-num');
-    var px = function (p) { return !(p > 0) ? '\u2014' : '$' + (p >= 1 ? p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : p.toFixed(Math.min(12, 3 - Math.floor(Math.log10(p))))); };
-    var view = function (t) {
-      var c = t.change24hPct, ok = typeof c === 'number', img = typeof t.imageUrl === 'string' && t.imageUrl.indexOf('https://') === 0;
-      var sym = String(t.symbol || '?').slice(0, 14);
-      return { SYM: sym, NAME: 'MC $' + big(Number(t.marketCapUsd) || 0) + ' \u00B7 ' + String(t.name || '').slice(0, 28), LETTER: sym.charAt(0).toUpperCase(),
-        LOGO: img ? t.imageUrl : '', LOGODISP: img ? 'block' : 'none', PRICE: px(Number(t.priceUsd)),
-        CHG: ok ? (c >= 0 ? '\u25B2 +' : '\u25BC ') + c.toFixed(2) + '%' : '', CHGCOLOR: ok && c < 0 ? '#C0283B' : '#0F7A55' };
+    var tpl = tplEl.innerHTML, gpus = null, page = 1, sort = 'all', got = false;
+    var tabEls = [].slice.call(document.querySelectorAll('[data-sort]')), prevEl = el('pg-prev'), nextEl = el('pg-next'), numEl = el('pg-num'), sumEl = el('gpu-summary');
+    var usd = function (p) { return '$' + (p >= 1 ? p.toFixed(2) : p.toFixed(3).replace(/0$/, '')); };
+    var key = function (g) { return sort === 'spot' ? g.cheapest_spot_price_per_hour : sort === 'datacenter' ? g.cheapest_datacenter_price_per_hour : g.cheapest_price_per_hour; };
+    var view = function (g) {
+      var amd = String(g.vendor || '').toUpperCase() === 'AMD', n = Number(g.providers_in_stock) || 0, spot = sort === 'spot';
+      return { VENDOR: amd ? 'AMD' : 'NV', BADGEBG: amd ? '#FCDDE2' : '#DDF2D0', BADGEFG: amd ? '#A81E33' : '#2F6B12',
+        NAME: String(g.name || g.id || '').slice(0, 32), SUB: (g.vram_gb ? g.vram_gb + ' GB · ' : '') + n + (n === 1 ? ' cloud' : ' clouds') + ' in stock',
+        PRICE: usd(key(g)) + '/hr', NOTE: spot ? 'spot' : g.cheapest_spot_price_per_hour > 0 ? 'spot ' + usd(g.cheapest_spot_price_per_hour) : '' };
     };
     var render = function () {
-      rowsEl.innerHTML = (all || []).map(function (t) { return fill(tpl, view(t)); }).join('');
+      var all = gpus || [];
+      var list = all.filter(function (g) { return key(g) > 0 && (sort !== 'datacenter' || g['class'] === 'datacenter') && (sort !== 'consumer' || g['class'] === 'consumer'); })
+        .sort(function (x, y) { return key(x) - key(y); });
+      var pages = Math.max(1, Math.ceil(list.length / 16));
+      if (page > pages) page = pages;
+      rowsEl.innerHTML = list.slice((page - 1) * 16, page * 16).map(function (g) { return fill(tpl, view(g)); }).join('');
       if (numEl) numEl.textContent = 'Page ' + page;
       if (prevEl) prevEl.style.opacity = page > 1 ? '1' : '.4';
       if (nextEl) nextEl.style.opacity = page < pages ? '1' : '.4';
@@ -161,32 +168,25 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
         var on = b.getAttribute('data-sort') === sort;
         b.style.background = on ? '#12112E' : 'rgba(255,255,255,.5)'; b.style.color = on ? '#fff' : '#4A2FBF'; b.setAttribute('aria-pressed', String(on));
       });
+      if (sumEl && all.length) {
+        var low = all.slice().sort(function (x, y) { return x.cheapest_price_per_hour - y.cheapest_price_per_hour; })[0];
+        sumEl.textContent = 'Live now: ' + all.length + ' GPU types, from ' + usd(low.cheapest_price_per_hour) + '/hr (' + String(low.name || '') + ').';
+      }
+      return pages;
     };
     var load = function () {
-      var wantSort = sort, wantPage = page;
-      get('/api/tokens?sort=' + wantSort + '&limit=16&page=' + wantPage).then(function (d) {
-        if (wantSort !== sort || wantPage !== page) return;
-        all = d.tokens || [];
-        pages = Number(d.pages) || Math.ceil((Number(d.total) || 0) / 16) || 1;
+      fetch('https://unitedcompute.ai/api/v1/gpus').then(function (r) { return r.json(); }).then(function (d) {
+        gpus = (d.gpus || []).filter(function (g) { return g && g.cheapest_price_per_hour > 0; });
+        got = true;
         if (statusEl) statusEl.textContent = '';
         render();
-      }).catch(function () { if (!all && statusEl) statusEl.textContent = 'Could not load prices'; });
+      }).catch(function () { if (!got && statusEl) statusEl.textContent = 'Could not load GPU prices'; });
     };
-    var go = function (n) {
-      if (n < 1 || n > pages || n === page) return;
-      page = n;
-      if (statusEl) statusEl.textContent = 'Loading\u2026';
-      render(); load();
-    };
-    tabEls.forEach(function (b) { b.addEventListener('click', function () {
-      sort = b.getAttribute('data-sort'); page = 1; pages = 1; all = null;
-      if (statusEl) statusEl.textContent = 'Loading\u2026';
-      render(); load();
-    }); });
-    if (prevEl) prevEl.addEventListener('click', function () { go(page - 1); });
-    if (nextEl) nextEl.addEventListener('click', function () { go(page + 1); });
+    tabEls.forEach(function (b) { b.addEventListener('click', function () { sort = b.getAttribute('data-sort'); page = 1; render(); }); });
+    if (prevEl) prevEl.addEventListener('click', function () { if (page > 1) { page--; render(); } });
+    if (nextEl) nextEl.addEventListener('click', function () { var pages = render(); if (page < pages) { page++; render(); } });
     load();
-    setInterval(load, 30000);
+    setInterval(load, 60000);
   }
   var actRows = el('act-rows'), actTplEl = el('act-tpl');
   if (actRows && actTplEl) {
