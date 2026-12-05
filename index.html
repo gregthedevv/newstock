@@ -91,6 +91,57 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </div>
 <p id="cheap-status" style="margin: 10px 2px 0; font-size: 13px; color: #4A4770">Loading live prices…</p>
 </section>
+<a href="#tools" id="tools-new" style="display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 18px 20px; border-radius: 22px; color: #15133A; text-decoration: none; background: rgba(255,255,255,.5); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,200,170,.9); box-shadow: 0 14px 36px rgba(40,20,110,.12)"><span style="flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid #F2A27E; background: rgba(255,225,210,.8); color: #B4461E; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .1em">NEW</span><span style="min-width: 0"><span style="display: block; font-size: 17px; font-weight: 600; line-height: 1.35">Fair draws and cheapest pick</span><span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: #3A375F">Pick winners or roll dice with public randomness anyone can check, and let Quantum pick the cheapest GPU offer that fits your limits.</span><span style="display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: #4A2FBF">See how →</span></span></a>
+<p style="margin: 0 0 10px; text-align: center; font-size: 15px; color: rgba(255,255,255,.92)">Compare models from these makers, each priced per token</p>
+<div id="makers" style="display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 14px; margin: 0 0 18px; scrollbar-width: none"><span style="flex: none; padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8); color: #15133A; font-size: 15px">Loading model makers…</span></div>
+<section id="tools" style="display: flex; flex-direction: column; gap: 18px; margin: 0 0 28px">
+<div style="color: #fff"><h2 style="margin: 0; font-size: clamp(32px, 4.6vw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Built for apps.</h2><p style="margin: 10px 0 0; max-width: 640px; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.92)">Two tools for builders: a pick that finds the cheapest GPU offer within your limits and says why, and random draws anyone can check.</p></div>
+<div id="pick" style="padding: 22px 20px; border-radius: 26px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #4A4770"><span aria-hidden="true" style="width: 22px; height: 1px; background: #8A86B0"></span>GET /api/v1/pick</div>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600">Cheapest pick</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A375F">Set a GPU, a max price and how many GPUs you need. Quantum checks every in-stock offer, picks the cheapest that fits and tells you why.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">GPU<select id="pk-gpu" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px"><option value="h100">H100</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">Max $ per GPU-hour<input id="pk-max" type="number" inputmode="decimal" min="0" step="0.1" value="2.5" style="min-height: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">GPUs needed<select id="pk-count" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px"><option value="1">1 or more</option><option value="2">2 or more</option><option value="4">4 or more</option><option value="8">8 or more</option></select></label>
+</div>
+<div style="border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.55)">
+<div style="display: flex; justify-content: space-between; padding: 12px 16px; background: rgba(21,19,58,.06); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .12em; color: #4A4770"><span>OFFER</span><span>USD / GPU-HR</span></div>
+<div id="pk-rows"><p style="margin: 0; padding: 14px 16px; font-size: 15px; color: #4A4770">Loading offers…</p></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A4770">Only offers in stock right now, from United Compute (CC BY 4.0). Quantum shows the pick; you rent on the cloud's own site.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; font-weight: 600"><a href="#developers" style="color: #4A2FBF">Docs</a><a id="pk-open" href="/api/v1/pick?gpu=h100&amp;max_price=2.5" target="_blank" rel="noopener" style="color: #4A2FBF">See the API answer</a></div>
+</div>
+<div id="draw" style="padding: 22px 20px; border-radius: 26px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: #4A4770"><span aria-hidden="true" style="width: 22px; height: 1px; background: #8A86B0"></span>drand quicknet beacon</div>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600">Fair draws</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A375F">Pick winners, shuffle an order, roll dice or flip a coin for raffles, giveaways and games. Your request is fixed first, then the result comes from a future round of drand, a public randomness beacon run by the League of Entropy. Nobody, including Quantum, knows that number in advance, and anyone can recompute the result from the verify link.</p>
+<div role="group" aria-label="Draw mode" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-mode="pick" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #8B6CF0; background: rgba(236,228,255,.95); color: #4A2FBF; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; cursor: pointer">pick</button>
+<button type="button" data-mode="shuffle" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #15133A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; cursor: pointer">shuffle</button>
+<button type="button" data-mode="dice" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #15133A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; cursor: pointer">dice</button>
+<button type="button" data-mode="coin" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #15133A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; cursor: pointer">coin</button>
+</div>
+<label id="dr-items-wrap" style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">Names, one per line<textarea id="dr-items" rows="5" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical">Ann
+Budi
+Citra
+Dimas
+Eka</textarea></label>
+<label id="dr-count-wrap" style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770; max-width: 200px"><span id="dr-count-label">Winners</span><input id="dr-count" type="number" inputmode="numeric" min="1" max="100" value="2" style="min-height: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px"></label>
+<div><button type="button" id="dr-go" class="btn" style="padding: 0 24px; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 600">Draw →</button></div>
+<pre id="dr-out" style="margin: 0; padding: 16px; overflow-x: auto; border-radius: 16px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.6; color: #15133A; white-space: pre-wrap; word-break: break-word">// the request is fixed before the round it uses
+"mode": "pick", "count": 2, "items": [5 names]
+"round": the next drand round, about 6 seconds away
+"outcome": shown here after the draw</pre>
+<p id="dr-note" style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A4770">Free. Runs in your browser; nothing is saved. Method: SHA-256 of the round's randomness and your request picks each result, with no bias toward any position.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; font-weight: 600"><a id="dr-verify" href="#draw" style="color: #4A2FBF; display: none">Verify link</a><a href="https://drand.love" target="_blank" rel="noopener" style="color: #4A2FBF">About drand</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 18px 20px; border-radius: 22px; color: #15133A; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.75); font-size: 16px">
+<span style="display: inline-flex; align-items: center; gap: 10px"><span id="st-gpu" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #B9B5D3"></span>GPU prices live</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span id="st-model" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #B9B5D3"></span>AI model prices live</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span id="st-drand" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #B9B5D3"></span>drand beacon live</span>
+</div>
+</section>
 <section id="explorer" style="margin: 0 0 28px; border-radius: 26px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7); overflow: hidden">
 <div role="tablist" aria-label="Price explorer" style="display: flex; gap: 4px; padding: 6px 14px 0; border-bottom: 1px solid rgba(21,19,58,.1); overflow-x: auto">
 <button type="button" role="tab" data-tab="models" aria-selected="true" style="min-height: 52px; padding: 0 16px; border: 0; border-bottom: 3px solid #6A4BE0; background: transparent; color: #15133A; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Models</button>
@@ -296,7 +347,9 @@ GET /api/v1/offers?gpu=h100&amp;max_price=3&amp;limit=20
                             in-stock on-demand offers per cloud
 GET /api/v1/market          weekly lowest, median and highest for 10 GPU types
 GET /api/v1/market?all=1    the same for every GPU type
-GET /api/v1/models          AI model prices per 1M tokens (OpenRouter)</code></pre>
+GET /api/v1/models          AI model prices per 1M tokens (OpenRouter)
+GET /api/v1/pick?gpu=h100&amp;max_price=2.5&amp;min_count=1
+                            the cheapest offer that fits, with the reason</code></pre>
 <pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>const res = await fetch('/api/v1/offers?gpu=h100&amp;limit=5');
 const { offers } = await res.json();
 for (const o of offers) console.log(o.cloud, o.price_per_hour);</code></pre>
@@ -350,7 +403,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CHANGELOG</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">What changed</h1>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Changes to Quantum, newest first.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Price explorer on the home page: live AI model prices per answer (from OpenRouter), the cheapest offers for any GPU, and agent setup, each with a quote preview.</li><li>New API route /api/v1/models with model prices per 1M tokens.</li><li>Roadmap page with plans for Quantum, in the menu and footer.</li><li>The saved copy of weekly prices now updates itself: checked daily, saved when a new week arrives.</li><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Cheapest pick: set a GPU, max price and GPU count; Quantum picks the cheapest in-stock offer that fits and says why. Also at /api/v1/pick.</li><li>Fair draws: pick winners, shuffle, roll dice or flip coins with a future drand round, with a verify link anyone can recompute.</li><li>Model makers strip and a live status row on the home page.</li><li>Price explorer on the home page: live AI model prices per answer (from OpenRouter), the cheapest offers for any GPU, and agent setup, each with a quote preview.</li><li>New API route /api/v1/models with model prices per 1M tokens.</li><li>Roadmap page with plans for Quantum, in the menu and footer.</li><li>The saved copy of weekly prices now updates itself: checked daily, saved when a new week arrives.</li><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">4 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Pricing, Developers, Docs and Changelog pages, each in the menu.</li><li>Data and method section explaining where every number comes from; every menu link now opens its section.</li><li>Market prices now covers 10 tracked GPU types, with a saved copy of the latest week as backup.</li><li>Market prices became searchable cards with sorting; page arrows removed.</li><li>Live offers by cloud: a card for each offer, with a GPU picker and the time prices were read.</li><li>GPU prices moved to its own page with weekly market prices.</li><li>Quantum became a live GPU cloud price comparison.</li></ul></div>
 </section>
 </div>
@@ -430,7 +483,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">What we collect</h2>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>No sign-up, no cookies, no tracking or analytics scripts.</li><li>Your browser loads prices from the Quantum API, and on fallback from United Compute, GetDeploying and OpenRouter directly. Those services see your IP address as any website does.</li><li>The site is hosted on Vercel, which keeps standard request logs (such as IP address, time and page) to run and protect the service.</li><li>The API counts requests per IP address for about a minute to enforce its limit. The count is not stored.</li></ul>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>No sign-up, no cookies, no tracking or analytics scripts.</li><li>Your browser loads prices from the Quantum API, and on fallback from United Compute, GetDeploying and OpenRouter directly. Fair draws read public rounds from drand relays (api.drand.sh and its mirrors). Those services see your IP address as any website does.</li><li>The site is hosted on Vercel, which keeps standard request logs (such as IP address, time and page) to run and protect the service.</li><li>The API counts requests per IP address for about a minute to enforce its limit. The count is not stored.</li></ul>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Fonts</h2>
@@ -765,7 +818,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
       var q = 'gpu=' + encodeURIComponent(want) + '&limit=5';
       ownFirst('/api/v1/offers?' + q, function (d) { return d; }, 'https://unitedcompute.ai/api/v1/offers?' + q)
         .then(function (d) {
-          var list = (d.offers || []).map(function (o) { return { name: o.gpu_name || o.gpu || want, count: o.gpu_count || 1, cloud: o.cloud || o.provider_name || '', region: (o.regions && o.regions[0]) || o.region || '', price: +o.price_per_hour }; })
+          var list = (d.offers || []).map(function (o) { return { name: o.gpu_name || o.gpu || want, count: o.gpu_count || 1, cloud: o.cloud || o.provider_name || '', region: (function (r) { return r && typeof r === 'object' ? (r.location || r.id || '') : (r || o.region || ''); })(o.regions && o.regions[0]), price: +o.price_per_hour }; })
             .filter(function (o) { return o.price > 0; }).sort(function (a, b) { return a.price - b.price; }).slice(0, 5);
           gDone = want;
           if (!list.length) { gList.innerHTML = '<p style="margin: 0; font-size: 15px; color: #4A4770">No in-stock offers for this GPU right now.</p>'; if (gQuote) gQuote.textContent = 'GET /api/v1/offers?' + q + '\n\nNo in-stock offers right now.'; return; }
@@ -790,6 +843,209 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
       var h = list.filter(function (g) { return String(g.name).indexOf('H100') === 0 || g.id === keep; })[0];
       if (h) gSel.value = h.id;
     }).catch(function () {});
+  })();
+  // Home tools: model makers strip, cheapest pick, fair draws (drand), live status dots.
+  (function () {
+    var dot = function (id, ok) { var d = el(id); if (d) d.style.background = ok ? '#2FA66A' : '#E0604A'; };
+    var regionOf = function (r) { return r && typeof r === 'object' ? (r.location || r.id || '') : (r || ''); };
+    // Model makers: count of paid text models per lab, from /api/v1/models?all=1 or OpenRouter.
+    var NAMES = { 'openai': 'OpenAI', 'anthropic': 'Anthropic', 'google': 'Google', 'x-ai': 'xAI', 'deepseek': 'DeepSeek', 'meta-llama': 'Meta', 'mistralai': 'Mistral AI', 'qwen': 'Qwen', 'z-ai': 'Z.ai', 'moonshotai': 'Moonshot AI', 'minimax': 'MiniMax', 'cohere': 'Cohere', 'amazon': 'Amazon', 'microsoft': 'Microsoft', 'nvidia': 'NVIDIA', 'perplexity': 'Perplexity', 'baidu': 'Baidu', 'bytedance': 'ByteDance', 'tencent': 'Tencent', 'ai21': 'AI21' };
+    var makers = el('makers');
+    if (makers) {
+      ownFirst('/api/v1/models?all=1', function (d) { if (!d.models || !d.models.length) throw new Error('empty'); return d; }, 'https://openrouter.ai/api/v1/models').then(function (d) {
+        var ids = d.models ? d.models.map(function (m) { return m.id; }) : (d.data || []).filter(function (m) {
+          var out = (m.architecture || {}).output_modalities || [];
+          return m.id && m.id.indexOf(':free') < 0 && out.length === 1 && out[0] === 'text' && +((m.pricing || {}).completion) > 0;
+        }).map(function (m) { return m.id; });
+        var count = {};
+        ids.forEach(function (id) { var lab = id.split('/')[0]; count[lab] = (count[lab] || 0) + 1; });
+        var labs = Object.keys(count).sort(function (a, b) { return (NAMES[b] ? 1 : 0) - (NAMES[a] ? 1 : 0) || count[b] - count[a]; }).slice(0, 14);
+        if (!labs.length) throw new Error('none');
+        makers.innerHTML = labs.map(function (lab) {
+          var name = NAMES[lab] || lab.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          return '<a href="https://openrouter.ai/' + encodeURIComponent(lab) + '" target="_blank" rel="noopener" style="flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); color: #15133A; text-decoration: none"><span style="font-size: 16px; font-weight: 600">' + esc(name) + '</span><span style="font-size: 14px; color: #4A4770">' + count[lab] + ' model' + (count[lab] === 1 ? '' : 's') + '</span></a>';
+        }).join('');
+        dot('st-model', true);
+      }).catch(function () { makers.innerHTML = '<span style="flex: none; padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.55); color: #15133A; font-size: 15px">Model makers could not be loaded right now.</span>'; dot('st-model', false); });
+    }
+    // Cheapest pick: offers for one GPU, filtered by GPU count and max price.
+    var pkGpu = el('pk-gpu'), pkMax = el('pk-max'), pkCount = el('pk-count'), pkRows = el('pk-rows'), pkOpen = el('pk-open');
+    var pkCache = {}, pkWant = '';
+    var row = function (o, top, note, hot) {
+      return '<div style="padding: 14px 16px; border-top: 1px solid rgba(21,19,58,.08);' + (hot ? ' background: rgba(255,228,214,.75)' : '') + '"><div style="display: flex; justify-content: space-between; gap: 12px"><span style="min-width: 0; font-size: 16px; font-weight: 600">' + esc(top) + '</span><span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 600">' + o.price.toFixed(3) + '</span></div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4A4770">' + note + '</div></div>';
+    };
+    var pkRender = function () {
+      if (!pkRows) return;
+      var list = pkCache[pkWant];
+      if (!list) return;
+      var max = +(pkMax && pkMax.value) || 0, need = +(pkCount && pkCount.value) || 1;
+      var sized = list.filter(function (o) { return o.count >= need; });
+      var fits = sized.filter(function (o) { return !max || o.price <= max; });
+      var pick = fits[0];
+      var html = '';
+      if (pick) html += row(pick, pick.cloud + ' · ' + pick.count + '× ' + pick.name, '<b style="color: #B4461E">Picked:</b> lowest price of ' + fits.length + ' in-stock offer' + (fits.length === 1 ? '' : 's') + ' with ' + need + '+ GPUs' + (max ? ' at or under $' + max : '') + (pick.region ? ' · ' + esc(pick.region) : ''), true);
+      else html += '<p style="margin: 0; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #3A375F">' + (sized.length ? 'Nothing fits under $' + max + '. The cheapest with ' + need + '+ GPUs is $' + sized[0].price.toFixed(3) + '.' : 'No in-stock offer has ' + need + ' or more of this GPU right now.') + '</p>';
+      sized.filter(function (o) { return o !== pick; }).slice(0, 3).forEach(function (o) {
+        html += row(o, o.cloud + ' · ' + o.count + '× ' + o.name, max && o.price > max ? 'Over your $' + max + ' cap' : 'Fits, but costs more', false);
+      });
+      pkRows.innerHTML = html;
+      if (pkOpen) pkOpen.href = '/api/v1/pick?gpu=' + encodeURIComponent(pkWant) + (max ? '&max_price=' + max : '') + '&min_count=' + need;
+    };
+    var pkLoad = function () {
+      if (!pkGpu || !pkRows) return;
+      pkWant = pkGpu.value;
+      if (pkCache[pkWant]) { pkRender(); return; }
+      pkRows.innerHTML = '<p style="margin: 0; padding: 14px 16px; font-size: 15px; color: #4A4770">Loading offers…</p>';
+      var want = pkWant, q = 'gpu=' + encodeURIComponent(want) + '&limit=100';
+      ownFirst('/api/v1/offers?' + q, function (d) { return d; }, 'https://unitedcompute.ai/api/v1/offers?' + q).then(function (d) {
+        pkCache[want] = (d.offers || []).map(function (o) {
+          return { name: o.gpu_name || want, count: +o.gpu_count || 1, cloud: o.cloud || o.provider_name || '', region: regionOf(o.regions && o.regions[0]), price: +o.price_per_hour };
+        }).filter(function (o) { return o.price > 0; }).sort(function (a, b) { return a.price - b.price; });
+        dot('st-gpu', true);
+        if (want === pkWant) pkRender();
+      }).catch(function () { dot('st-gpu', false); pkRows.innerHTML = '<p style="margin: 0; padding: 14px 16px; font-size: 15px; color: #4A4770">Live offers could not be loaded right now.</p>'; });
+    };
+    if (pkGpu) {
+      pkGpu.addEventListener('change', pkLoad);
+      if (pkMax) pkMax.addEventListener('input', pkRender);
+      if (pkCount) pkCount.addEventListener('change', pkRender);
+      ownFirst('/api/v1/gpus', function (d) { return { gpus: (d.gpus || []).map(function (g) { return { id: g.id, name: g.name }; }) }; }, 'https://unitedcompute.ai/api/v1/gpus').then(function (d) {
+        var list = (d.gpus || []).filter(function (g) { return g && g.id; });
+        if (list.length) {
+          pkGpu.innerHTML = list.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(String(g.name || g.id).slice(0, 40)) + '</option>'; }).join('');
+          var h = list.filter(function (g) { return String(g.name).indexOf('H100') === 0; })[0];
+          if (h) pkGpu.value = h.id;
+        }
+        pkLoad();
+      }).catch(function () { pkLoad(); });
+    }
+    // Fair draws with drand quicknet (League of Entropy): the round is chosen before its randomness exists.
+    var CHAIN = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971', GENESIS = 1692803367, PERIOD = 3;
+    var RELAYS = ['https://api.drand.sh', 'https://api2.drand.sh', 'https://api3.drand.sh', 'https://drand.cloudflare.com'];
+    var hex = function (buf) { return [].map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
+    var fromHex = function (h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; };
+    var sha = function (data) { return crypto.subtle.digest('SHA-256', typeof data === 'string' ? new TextEncoder().encode(data) : data).then(hex); };
+    var getRound = function (r, i) {
+      i = i || 0;
+      return getJson(RELAYS[i] + '/' + CHAIN + '/public/' + r).catch(function (e) { if (i + 1 < RELAYS.length) return getRound(r, i + 1); throw e; });
+    };
+    var waitRound = function (r) {
+      var due = (GENESIS + (r - 1) * PERIOD) * 1000 + 800;
+      return new Promise(function (ok) { setTimeout(ok, Math.max(0, due - Date.now())); }).then(function tryIt(n) {
+        n = n || 0;
+        return getRound(r).catch(function (e) { if (n < 5) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return tryIt(n + 1); }); throw e; });
+      });
+    };
+    // Uniform integers in [0, n) from SHA-256(seed|block), 32 bits at a time, with rejection so no value is favoured.
+    var stream = function (seed) {
+      var block = 0, words = [], next = function () {
+        if (words.length) return Promise.resolve(words.shift());
+        return sha(seed + '|' + (block++)).then(function (h) { for (var i = 0; i < 64; i += 8) words.push(parseInt(h.substr(i, 8), 16)); return words.shift(); });
+      };
+      return function (n) {
+        var limit = Math.floor(4294967296 / n) * n;
+        return next().then(function take(x) { return x < limit ? x % n : next().then(take); });
+      };
+    };
+    var compute = function (req, randomness) {
+      return sha(randomness + '|' + JSON.stringify(req)).then(function (seed) {
+        var rand = stream(seed), out = [], k = 0;
+        if (req.mode === 'pick' || req.mode === 'shuffle') {
+          var a = req.items.slice(), n = req.mode === 'pick' ? req.count : a.length;
+          var step = function () {
+            if (k >= n) return a.slice(0, n);
+            return rand(a.length - k).then(function (j) { var t = a[k]; a[k] = a[k + j]; a[k + j] = t; k++; return step(); });
+          };
+          return step();
+        }
+        var sides = req.mode === 'dice' ? 6 : 2;
+        var roll = function () {
+          if (k >= req.count) return out;
+          return rand(sides).then(function (v) { out.push(req.mode === 'dice' ? v + 1 : (v ? 'heads' : 'tails')); k++; return roll(); });
+        };
+        return roll();
+      });
+    };
+    var mode = 'pick', drItems = el('dr-items'), drCount = el('dr-count'), drOut = el('dr-out'), drGo = el('dr-go'), drVerify = el('dr-verify'), drNote = el('dr-note');
+    var modeBtns = document.querySelectorAll('[data-mode]');
+    var setMode = function (m) {
+      mode = m;
+      [].forEach.call(modeBtns, function (b) {
+        var on = b.getAttribute('data-mode') === m;
+        b.style.background = on ? 'rgba(236,228,255,.95)' : 'rgba(255,255,255,.6)';
+        b.style.borderColor = on ? '#8B6CF0' : 'rgba(255,255,255,.85)';
+        b.style.color = on ? '#4A2FBF' : '#15133A';
+      });
+      var wrap = el('dr-items-wrap'), cw = el('dr-count-wrap'), lab = el('dr-count-label');
+      if (wrap) wrap.style.display = m === 'pick' || m === 'shuffle' ? 'flex' : 'none';
+      if (cw) cw.style.display = m === 'shuffle' ? 'none' : 'flex';
+      if (lab) lab.textContent = m === 'pick' ? 'Winners' : m === 'dice' ? 'Dice to roll' : 'Coins to flip';
+    };
+    [].forEach.call(modeBtns, function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+    var buildReq = function () {
+      var c = Math.max(1, Math.min(100, parseInt(drCount && drCount.value, 10) || 1));
+      if (mode === 'pick' || mode === 'shuffle') {
+        var items = String(drItems ? drItems.value : '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 1000);
+        if (items.length < 2) throw new Error('Add at least two names, one per line.');
+        if (mode === 'pick' && c > items.length) throw new Error('Winners cannot be more than the number of names.');
+        return mode === 'pick' ? { mode: 'pick', count: c, items: items } : { mode: 'shuffle', items: items };
+      }
+      return { mode: mode, count: c };
+    };
+    var show = function (req, round, reqHash, outcome, verified) {
+      var lines = ['// request_hash fixed before round ' + round, '"request_hash": "' + reqHash.slice(0, 16) + '…"', '"mode": "' + req.mode + '"' + (req.count ? ', "count": ' + req.count : '') + (req.items ? ', "items": [' + req.items.length + ' names]' : ''), '"round": ' + round];
+      if (outcome) lines.push('"outcome": ' + JSON.stringify(outcome));
+      else lines.push('"outcome": waiting for round ' + round + '…');
+      if (verified) lines.push('// ' + verified);
+      if (drOut) drOut.textContent = lines.join('\n');
+    };
+    var encode = function (req) { return btoa(unescape(encodeURIComponent(JSON.stringify(req)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+    var decode = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); };
+    var finish = function (req, round, reqHash, beacon, label) {
+      return sha(fromHex(beacon.signature)).then(function (h) {
+        if (h !== beacon.randomness) throw new Error('The beacon answer did not check out.');
+        return compute(req, beacon.randomness);
+      }).then(function (outcome) {
+        show(req, round, reqHash, outcome, label);
+        if (drVerify) { drVerify.href = '#draw?r=' + round + '&q=' + encode(req); drVerify.style.display = 'inline'; }
+        dot('st-drand', true);
+      });
+    };
+    if (drGo && window.crypto && crypto.subtle) {
+      drGo.addEventListener('click', function () {
+        var req;
+        try { req = buildReq(); } catch (e) { if (drOut) drOut.textContent = '// ' + e.message; return; }
+        var round = Math.floor((Date.now() / 1000 - GENESIS) / PERIOD) + 1 + 2;
+        drGo.disabled = true; drGo.style.opacity = '.6';
+        if (drVerify) drVerify.style.display = 'none';
+        sha(JSON.stringify(req)).then(function (reqHash) {
+          show(req, round, reqHash, null);
+          return waitRound(round).then(function (b) { return finish(req, round, reqHash, b, 'drawn from drand round ' + round); });
+        }).catch(function (e) { dot('st-drand', false); if (drOut) drOut.textContent = '// The draw could not finish: ' + (e.message || e) + '\n// Try again in a moment.'; })
+          .then(function () { drGo.disabled = false; drGo.style.opacity = ''; });
+      });
+      // Verify link: #draw?r=<round>&q=<request>. Recomputes the outcome from the published round.
+      var verifyFromHash = function () {
+        var m = /^#draw\?r=(\d+)&q=([\w-]+)/.exec(location.hash);
+        if (!m) return;
+        var round = +m[1], req;
+        try { req = decode(m[2]); } catch (e) { return; }
+        setMode(req.mode || 'pick');
+        if (req.items && drItems) drItems.value = req.items.join('\n');
+        if (req.count && drCount) drCount.value = req.count;
+        var box = el('draw'); if (box) setTimeout(function () { box.scrollIntoView(); }, 50);
+        sha(JSON.stringify(req)).then(function (reqHash) {
+          show(req, round, reqHash, null, 'checking…');
+          return getRound(round).then(function (b) { return finish(req, round, reqHash, b, 'verified: recomputed from drand round ' + round); });
+        }).catch(function (e) { if (drOut) drOut.textContent = '// Could not verify: ' + (e.message || e); });
+      };
+      verifyFromHash();
+      window.addEventListener('hashchange', verifyFromHash);
+      // Beacon status: is the latest round reachable?
+      getJson(RELAYS[0] + '/' + CHAIN + '/public/latest').then(function () { dot('st-drand', true); }).catch(function () { getRound('latest', 1).then(function () { dot('st-drand', true); }).catch(function () { dot('st-drand', false); }); });
+    } else if (drNote) {
+      drNote.textContent = 'This browser cannot run the draw (it needs a secure https page).';
+    }
   })();
 
 })();
