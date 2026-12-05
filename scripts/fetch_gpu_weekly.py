@@ -33,3 +33,27 @@ with open(OUT, "w", newline="", encoding="utf-8") as f:
     w.writerows(sorted(keep, key=lambda r: r["gpu_slug"]))
 
 print(f"Saved {len(keep)} GPU types for the week of {latest}.")
+
+# Weekly history for the tracked GPU types (on-demand and spot), used by the price history chart.
+TRACKED = ["nvidia-rtx-4090", "nvidia-rtx-5090", "nvidia-l4", "nvidia-l40s", "nvidia-a100",
+           "nvidia-rtx-pro-6000", "nvidia-h100", "nvidia-h200", "nvidia-b200", "nvidia-b300"]
+HIST = os.path.join(os.path.dirname(__file__), "..", "data", "history")
+os.makedirs(HIST, exist_ok=True)
+for slug in TRACKED:
+    try:
+        r = urllib.request.Request(f"https://getdeploying.com/dataset/gpu-prices/{slug}.csv",
+                                   headers={"User-Agent": "quantum-gpu-prices/1.0"})
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            hist = list(csv.DictReader(io.StringIO(resp.read().decode("utf-8"))))
+    except Exception as e:  # keep the old copy if one GPU fails
+        print(f"Skipped {slug}: {e}")
+        continue
+    keep = [h for h in hist if h.get("billing_type") in ("ON_DEMAND", "SPOT") and not h.get("reservation_months")]
+    if not keep:
+        print(f"Skipped {slug}: no on-demand or spot rows")
+        continue
+    with open(os.path.join(HIST, slug + ".csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(sorted(keep, key=lambda h: (h["date"], h["billing_type"])))
+    print(f"Saved {len(keep)} history rows for {slug}.")

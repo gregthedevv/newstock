@@ -3,6 +3,7 @@
 
 const UC = 'https://unitedcompute.ai/api/v1';
 const OR_MODELS = 'https://openrouter.ai/api/v1/models';
+const GD_GPU = 'https://getdeploying.com/dataset/gpu-prices/';
 const GD_WEEKLY = 'https://getdeploying.com/dataset/gpu-prices/weekly.csv';
 
 const SOURCES = {
@@ -126,4 +127,4 @@ function gpuName(slug) {
   };
 }
 
-module.exports = { OR_MODELS, UC, GD_WEEKLY, SOURCES, TRACKED, send, preflight, getJson, getText, num, parseWeekly, gpuName };
+module.exports = { GD_GPU, OR_MODELS, UC, GD_WEEKLY, SOURCES, TRACKED, send, preflight, getJson, getText, num, parseWeekly, gpuName };

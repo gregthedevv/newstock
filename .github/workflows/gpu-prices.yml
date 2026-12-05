@@ -21,16 +21,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch latest week
+      - name: Fetch latest week and history
         run: python scripts/fetch_gpu_weekly.py
       - name: Commit if changed
         run: |
-          if git diff --quiet -- data/gpu-weekly.csv && git ls-files --error-unmatch data/gpu-weekly.csv >/dev/null 2>&1; then
+          git add data/gpu-weekly.csv data/history
+          if git diff --cached --quiet; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add data/gpu-weekly.csv
           git commit -m "Update weekly GPU prices"
           git push

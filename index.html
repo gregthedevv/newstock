@@ -55,6 +55,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <a href="#gpus" data-go="gpus" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">GPU prices</a>
 <a href="#market" data-go="market" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Market prices</a>
 <a href="#features" data-go="features" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Live offers by cloud</a>
+<a href="#history" data-go="history" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Price history</a>
+<a href="#calc" data-go="calc" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Cost calculator</a>
 <a href="#method" data-go="method" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Data and method</a>
 <a href="#pricing" data-go="pricing" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Pricing</a>
 <a href="#developers" data-go="developers" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Developers</a>
@@ -231,6 +233,38 @@ and the cheapest model for a short answer.</pre>
 <p id="wk-note" style="margin: 6px 4px 0; font-size: 13px; line-height: 1.5; color: #4A4770"></p>
 <p style="margin: 0 4px; font-size: 12px; color: #4A4770">USD per GPU-hour, on-demand. Source: <a href="https://getdeploying.com/gpus" style="color: #4A2FBF; text-decoration: underline">GetDeploying, GPU rental price history</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #4A2FBF; text-decoration: underline">CC BY 4.0</a>.</p>
 </section>
+<section id="history" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>PRICE HISTORY</div>
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 36px); font-weight: 600; line-height: 1.1">How GPU prices moved, week by week</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.55; color: #3A375F">Weekly prices per GPU-hour across the clouds GetDeploying tracks. Tap or hover the chart to read any week.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">GPU<select id="hi-gpu" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; min-width: 160px"><option value="nvidia-h100">H100</option><option value="nvidia-h200">H200</option><option value="nvidia-b200">B200</option><option value="nvidia-b300">B300</option><option value="nvidia-a100">A100</option><option value="nvidia-l40s">L40S</option><option value="nvidia-l4">L4</option><option value="nvidia-rtx-4090">RTX 4090</option><option value="nvidia-rtx-5090">RTX 5090</option><option value="nvidia-rtx-pro-6000">RTX PRO 6000</option></select></label>
+<div role="group" aria-label="Time range" style="display: flex; gap: 8px"><button type="button" data-weeks="13" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #15133A; font: inherit; font-size: 15px; cursor: pointer">3M</button><button type="button" data-weeks="26" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #15133A; font: inherit; font-size: 15px; cursor: pointer">6M</button><button type="button" data-weeks="52" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #8B6CF0; background: rgba(236,228,255,.95); color: #4A2FBF; font: inherit; font-size: 15px; cursor: pointer">1Y</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px"><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Median now, per hour</div><div id="hi-now" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Change over the range</div><div id="hi-chg" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Lowest listed now</div><div id="hi-low" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: #3A375F"><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#4A2FBF" stroke-width="2.5" stroke-linecap="round"/></svg>On-demand median</span><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#1F8A70" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/></svg>On-demand lowest</span><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#C9541F" stroke-width="2.5" stroke-linecap="round"/></svg>Spot median</span></div>
+<div id="hi-chart" style="position: relative; min-height: 260px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); overflow: hidden; touch-action: pan-y"><p style="margin: 0; padding: 16px; font-size: 15px; color: #4A4770">Loading price history…</p></div>
+<details style="font-size: 15px"><summary style="cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600">Show as table</summary><div id="hi-table" style="overflow-x: auto"></div></details>
+<p id="hi-note" style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A4770">Source: GetDeploying, GPU rental price history, CC BY 4.0. The newest week can still change as more listings arrive.</p>
+</section>
+<section id="calc" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>COST CALCULATOR</div>
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 36px); font-weight: 600; line-height: 1.1">What will it cost?</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.55; color: #3A375F">Pick a GPU and how long it runs. The price fills in from this week's market data; change it to any quote you have.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">GPU<select id="ca-gpu" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px"><option value="nvidia-h100">H100</option><option value="nvidia-h200">H200</option><option value="nvidia-b200">B200</option><option value="nvidia-b300">B300</option><option value="nvidia-a100">A100</option><option value="nvidia-l40s">L40S</option><option value="nvidia-l4">L4</option><option value="nvidia-rtx-4090">RTX 4090</option><option value="nvidia-rtx-5090">RTX 5090</option><option value="nvidia-rtx-pro-6000">RTX PRO 6000</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">$ per GPU-hour<input id="ca-price" type="number" inputmode="decimal" min="0" step="0.01" value="2.00" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">GPUs<input id="ca-count" type="number" inputmode="numeric" min="1" max="10000" value="1" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">Hours per day<input id="ca-hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4A4770">Days per week<input id="ca-days" type="number" inputmode="numeric" min="0" max="7" value="7" style="min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; box-sizing: border-box"></label>
+</div>
+<div role="group" aria-label="Price to use" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-price="lowest" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #8B6CF0; background: rgba(236,228,255,.95); color: #4A2FBF; font: inherit; font-size: 15px; cursor: pointer">Lowest this week</button>
+<button type="button" data-price="median" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #15133A; font: inherit; font-size: 15px; cursor: pointer">Median this week</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px"><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Per day</div><div id="ca-day" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Per week</div><div id="ca-week" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Per month</div><div id="ca-month" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div><div style="padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-size: 13px; color: #4A4770">Per year</div><div id="ca-year" style="margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 600">–</div></div></div>
+<p id="ca-note" style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A375F">A month is 4.33 weeks. Excludes storage, network and taxes.</p>
+</section>
 <section id="features" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 24px; font-weight: 500">Live offers by cloud</h2>
 <p style="margin: 0; max-width: 680px; font-size: 15px; line-height: 1.5; color: #4A4770">Real offers and hourly prices from GPU clouds, read from a public GPU price catalog when you open this page. Each price is what the cloud itself charges.</p>
@@ -349,6 +383,8 @@ GET /api/v1/offers?gpu=h100&amp;max_price=3&amp;limit=20
                             in-stock on-demand offers per cloud
 GET /api/v1/market          weekly lowest, median and highest for 10 GPU types
 GET /api/v1/market?all=1    the same for every GPU type
+GET /api/v1/history?gpu=nvidia-h100&amp;weeks=52
+                            weekly on-demand and spot prices for one GPU
 GET /api/v1/models          AI model prices per 1M tokens (OpenRouter)
 GET /api/v1/pick?gpu=h100&amp;max_price=2.5&amp;min_count=1
                             the cheapest offer that fits, with the reason</code></pre>
@@ -405,7 +441,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CHANGELOG</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">What changed</h1>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Changes to Quantum, newest first.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Cheapest pick: set a GPU, max price and GPU count; Quantum picks the cheapest in-stock offer that fits and says why. Also at /api/v1/pick.</li><li>Fair draws: pick winners, shuffle, roll dice or flip coins with a future drand round, with a verify link anyone can recompute.</li><li>Model makers strip and a live status row on the home page.</li><li>Price explorer on the home page: live AI model prices per answer (from OpenRouter), the cheapest offers for any GPU, and agent setup, each with a quote preview.</li><li>New API route /api/v1/models with model prices per 1M tokens.</li><li>Roadmap page with plans for Quantum, in the menu and footer.</li><li>The saved copy of weekly prices now updates itself: checked daily, saved when a new week arrives.</li><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Price history: a weekly chart per GPU (on-demand median, lowest and spot median) with 3M, 6M and 1Y ranges and a table view. In the menu and at /api/v1/history.</li><li>Cost calculator: GPU, price, GPU count, hours per day and days per week give the total per day, week, month and year.</li><li>Cheapest pick: set a GPU, max price and GPU count; Quantum picks the cheapest in-stock offer that fits and says why. Also at /api/v1/pick.</li><li>Fair draws: pick winners, shuffle, roll dice or flip coins with a future drand round, with a verify link anyone can recompute.</li><li>Model makers strip and a live status row on the home page.</li><li>Price explorer on the home page: live AI model prices per answer (from OpenRouter), the cheapest offers for any GPU, and agent setup, each with a quote preview.</li><li>New API route /api/v1/models with model prices per 1M tokens.</li><li>Roadmap page with plans for Quantum, in the menu and footer.</li><li>The saved copy of weekly prices now updates itself: checked daily, saved when a new week arrives.</li><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">4 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Pricing, Developers, Docs and Changelog pages, each in the menu.</li><li>Data and method section explaining where every number comes from; every menu link now opens its section.</li><li>Market prices now covers 10 tracked GPU types, with a saved copy of the latest week as backup.</li><li>Market prices became searchable cards with sorting; page arrows removed.</li><li>Live offers by cloud: a card for each offer, with a GPU picker and the time prices were read.</li><li>GPU prices moved to its own page with weekly market prices.</li><li>Quantum became a live GPU cloud price comparison.</li></ul></div>
 </section>
 </div>
@@ -414,9 +450,9 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>ROADMAP</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">What comes next</h1>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Plans for Quantum, in order. Dates are targets, not promises, and plans can change. Finished items move to the <a href="#changelog" style="color: #15133A">Changelog</a>.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(120,210,160,.45); color: #15133A">DONE</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">The base · Dec 2026</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Live GPU offers from many clouds, with a GPU picker and the time prices were read.</li><li>Weekly market prices for 10 tracked GPU types, searchable and sortable.</li><li>Quantum API v1 (gpus, offers, market), free and without a key.</li><li>Connect an agent page, Docs, Terms and Privacy.</li><li>Saved weekly prices update themselves, checked every day.</li></ul></div>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(255,200,150,.6); color: #15133A">NOW</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">Easier to compare · Dec 2026 to Jan 2027</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Price history chart for each GPU, built from the weekly data.</li><li>Filters for region, cloud type and GPU count in Live offers.</li><li>Side-by-side compare: pick two or three offers and see them in one table.</li><li>Share a link to any GPU or filter view.</li></ul></div>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(190,170,255,.55); color: #15133A">NEXT</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">Tools that save money · early 2027</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Cost calculator: hours, GPU count and price give a total per day, week and month.</li><li>Price alerts by email or webhook when a GPU drops below the price you set.</li><li>Download any table as CSV.</li><li>Optional free API keys with higher limits for heavy users.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(120,210,160,.45); color: #15133A">DONE</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">The base · Dec 2026</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Live GPU offers from many clouds, with a GPU picker and the time prices were read.</li><li>Weekly market prices for 10 tracked GPU types, searchable and sortable.</li><li>Quantum API v1 (gpus, offers, market), free and without a key.</li><li>Connect an agent page, Docs, Terms and Privacy.</li><li>Saved weekly prices update themselves, checked every day.</li><li>Price history chart for 10 GPU types, with on-demand and spot prices.</li><li>Cost calculator per day, week, month and year.</li><li>Cheapest pick, fair draws and the home page price explorer.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(255,200,150,.6); color: #15133A">NOW</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">Easier to compare · Dec 2026 to Jan 2027</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Filters for region, cloud type and GPU count in Live offers.</li><li>Side-by-side compare: pick two or three offers and see them in one table.</li><li>Share a link to any GPU or filter view.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(190,170,255,.55); color: #15133A">NEXT</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">Tools that save money · early 2027</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Price alerts by email or webhook when a GPU drops below the price you set.</li><li>Download any table as CSV.</li><li>Optional free API keys with higher limits for heavy users.</li></ul></div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px"><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.9); color: #15133A">LATER</span><h2 style="margin: 0; font-size: 19px; font-weight: 600">Bigger plans · 2027</h2></div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Spot and reserved prices next to on-demand prices.</li><li>An MCP server so AI agents can query GPU prices directly.</li><li>More data sources and clouds, each one named in the Data and method section.</li><li>Renting GPUs through Quantum, only if a partner cloud agrees to it. Until then Quantum only compares prices.</li></ul></div>
 </section>
 </div>
@@ -698,7 +734,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   // Two views in one page: #gpus shows GPU prices, anything else shows Home.
   var route = function () {
     // #gpus and its sections open the GPU view; #pricing, #developers, #docs, #changelog open their own view; anything else is Home.
-    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1 }, pages = { '#pricing': 'pricing', '#developers': 'developers', '#docs': 'docs', '#changelog': 'changelog', '#agent': 'agent', '#terms': 'terms', '#privacy': 'privacy', '#roadmap': 'roadmap' };
+    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1, '#history': 1, '#calc': 1 }, pages = { '#pricing': 'pricing', '#developers': 'developers', '#docs': 'docs', '#changelog': 'changelog', '#agent': 'agent', '#terms': 'terms', '#privacy': 'privacy', '#roadmap': 'roadmap' };
     var view = h === '#gpus' || inGpu[h] ? 'gpus' : pages[h] || 'home';
     [].forEach.call(document.querySelectorAll('[data-view]'), function (v) {
       var on = v.getAttribute('data-view') === view;
@@ -1047,6 +1083,157 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
       getJson(RELAYS[0] + '/' + CHAIN + '/public/latest').then(function () { dot('st-drand', true); }).catch(function () { getRound('latest', 1).then(function () { dot('st-drand', true); }).catch(function () { dot('st-drand', false); }); });
     } else if (drNote) {
       drNote.textContent = 'This browser cannot run the draw (it needs a secure https page).';
+    }
+  })();
+  // GPU view: weekly price history chart and cost calculator.
+  (function () {
+    var C = { median: '#4A2FBF', lowest: '#1F8A70', spot: '#C9541F' };
+    var parseCsv = function (text) {
+      var lines = String(text || '').trim().split(/\r?\n/), head = (lines.shift() || '').split(','), ix = function (k) { return head.indexOf(k); }, weeks = {};
+      lines.forEach(function (l) {
+        var c = l.split(','), d = c[ix('date')], t = c[ix('billing_type')];
+        if (!d || c[ix('reservation_months')]) return;
+        var w = weeks[d] || (weeks[d] = { week: d });
+        if (t === 'ON_DEMAND') { w.lowest = +c[ix('min_price')]; w.median = +c[ix('median_price')]; w.highest = +c[ix('max_price')]; }
+        else if (t === 'SPOT') w.spot_median = +c[ix('median_price')];
+      });
+      return Object.keys(weeks).sort().map(function (k) { return weeks[k]; }).filter(function (w) { return w.median > 0; });
+    };
+    var cache = {};
+    var load = function (slug) {
+      if (cache[slug]) return Promise.resolve(cache[slug]);
+      return getJson('/api/v1/history?gpu=' + encodeURIComponent(slug) + '&weeks=260').then(function (d) {
+        if (!d.weeks || !d.weeks.length) throw new Error('empty'); return d.weeks;
+      }).catch(function () {
+        return fetch('data/history/' + slug + '.csv').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseCsv);
+      }).then(function (rows) { if (!rows.length) throw new Error('empty'); cache[slug] = rows; return rows; });
+    };
+    var fmt = function (v) { return v > 0 ? '$' + v.toFixed(2) : '–'; };
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var label = function (d, withDay) { var p = d.split('-'); return (withDay ? +p[2] + ' ' : '') + MONTHS[+p[1] - 1] + ' ' + (withDay ? p[0] : "'" + p[0].slice(2)); };
+    var box = el('hi-chart'), sel = el('hi-gpu'), weeks = 52, rows = [];
+    var draw = function () {
+      if (!box) return;
+      var data = rows.slice(-weeks);
+      if (data.length < 2) { box.innerHTML = '<p style="margin: 0; padding: 16px; font-size: 15px; color: #4A4770">Not enough weekly data for this GPU yet.</p>'; return; }
+      var W = Math.max(300, box.clientWidth || 340), H = 260, L = 48, R = 16, T = 16, B = 34;
+      var vals = [];
+      data.forEach(function (w) { [w.median, w.lowest, w.spot_median].forEach(function (v) { if (v > 0) vals.push(v); }); });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.12 || hi * 0.1;
+      lo = Math.max(0, lo - pad); hi = hi + pad;
+      var step = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10].filter(function (s) { return (hi - lo) / s <= 5; })[0] || 20;
+      lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+      var x = function (i) { return L + (W - L - R) * i / (data.length - 1); };
+      var y = function (v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); };
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="Weekly GPU price history" style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">';
+      for (var g = lo; g <= hi + 1e-9; g += step) {
+        svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g).toFixed(1) + '" y2="' + y(g).toFixed(1) + '" stroke="rgba(21,19,58,.1)" stroke-width="1"/>';
+        svg += '<text x="' + (L - 8) + '" y="' + (y(g) + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#5A5780">$' + (step < 1 ? g.toFixed(2) : g.toFixed(0)) + '</text>';
+      }
+      [0, Math.floor((data.length - 1) / 2), data.length - 1].forEach(function (i, k) {
+        svg += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="' + (k === 0 ? 'start' : k === 2 ? 'end' : 'middle') + '" font-size="11" fill="#5A5780">' + label(data[i].week) + '</text>';
+      });
+      var path = function (key) {
+        var d = '', on = false;
+        data.forEach(function (w, i) { var v = w[key]; if (v > 0) { d += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); on = true; } else on = false; });
+        return d;
+      };
+      svg += '<path d="' + path('spot_median') + '" fill="none" stroke="' + C.spot + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      svg += '<path d="' + path('lowest') + '" fill="none" stroke="' + C.lowest + '" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>';
+      svg += '<path d="' + path('median') + '" fill="none" stroke="' + C.median + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      svg += '<g id="hi-cross" style="display: none"><line id="hi-cl" y1="' + T + '" y2="' + (H - B) + '" stroke="rgba(21,19,58,.35)" stroke-width="1"/>' +
+        ['median', 'lowest', 'spot'].map(function (k) { return '<circle id="hi-c-' + k + '" r="4.5" fill="' + C[k] + '" stroke="#fff" stroke-width="2"/>'; }).join('') + '</g>';
+      svg += '<rect x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent" id="hi-hit"/></svg>';
+      box.innerHTML = svg + '<div id="hi-tip" style="position: absolute; top: 8px; display: none; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.96); box-shadow: 0 8px 24px rgba(40,20,110,.18); font-size: 13px; line-height: 1.5; color: #15133A; pointer-events: none; white-space: nowrap"></div>';
+      var hit = el('hi-hit'), cross = el('hi-cross'), tip = el('hi-tip'), svgEl = box.querySelector('svg');
+      var show = function (evt) {
+        var r = svgEl.getBoundingClientRect(), px = (evt.clientX - r.left) * W / r.width;
+        var i = Math.max(0, Math.min(data.length - 1, Math.round((px - L) / (W - L - R) * (data.length - 1)))), w = data[i];
+        cross.style.display = '';
+        el('hi-cl').setAttribute('x1', x(i)); el('hi-cl').setAttribute('x2', x(i));
+        [['median', w.median], ['lowest', w.lowest], ['spot', w.spot_median]].forEach(function (p) {
+          var c = el('hi-c-' + p[0]);
+          if (p[1] > 0) { c.setAttribute('cx', x(i)); c.setAttribute('cy', y(p[1])); c.style.display = ''; } else c.style.display = 'none';
+        });
+        var dot = function (k, dash) { return '<svg width="16" height="8" aria-hidden="true" style="margin-right: 6px"><line x1="1" y1="4" x2="15" y2="4" stroke="' + C[k] + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="4 3"' : '') + '/></svg>'; };
+        tip.innerHTML = '<b>Week of ' + label(w.week, true) + '</b><br>' + dot('median') + 'Median ' + fmt(w.median) + '<br>' + dot('lowest', 1) + 'Lowest ' + fmt(w.lowest) + '<br>' + dot('spot') + 'Spot median ' + fmt(w.spot_median);
+        tip.style.display = 'block';
+        var left = x(i) * r.width / W, tw = tip.offsetWidth;
+        tip.style.left = Math.max(8, Math.min(r.width - tw - 8, left > r.width / 2 ? left - tw - 12 : left + 12)) + 'px';
+      };
+      hit.addEventListener('pointermove', show);
+      hit.addEventListener('pointerdown', show);
+      hit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { cross.style.display = 'none'; tip.style.display = 'none'; } });
+      // Stat tiles and table.
+      var first = data[0], last = data[data.length - 1], chg = (last.median - first.median) / first.median * 100;
+      el('hi-now').textContent = fmt(last.median);
+      el('hi-chg').textContent = (chg > 0 ? '+' : chg < 0 ? '−' : '') + Math.abs(chg).toFixed(1) + '%';
+      el('hi-low').textContent = fmt(last.lowest);
+      var t = el('hi-table');
+      if (t) t.innerHTML = '<table style="width: 100%; border-collapse: collapse; font-size: 14px"><thead><tr style="text-align: left; color: #4A4770"><th style="padding: 8px 6px">Week</th><th style="padding: 8px 6px; text-align: right">Median</th><th style="padding: 8px 6px; text-align: right">Lowest</th><th style="padding: 8px 6px; text-align: right">Spot median</th></tr></thead><tbody>' +
+        data.slice().reverse().map(function (w) { return '<tr style="border-top: 1px solid rgba(21,19,58,.08)"><td style="padding: 8px 6px">' + label(w.week, true) + '</td><td style="padding: 8px 6px; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">' + fmt(w.median) + '</td><td style="padding: 8px 6px; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">' + fmt(w.lowest) + '</td><td style="padding: 8px 6px; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">' + fmt(w.spot_median) + '</td></tr>'; }).join('') + '</tbody></table>';
+    };
+    var pick = function () {
+      if (!sel || !box) return;
+      var want = sel.value;
+      box.innerHTML = '<p style="margin: 0; padding: 16px; font-size: 15px; color: #4A4770">Loading price history…</p>';
+      load(want).then(function (r) { if (sel.value !== want) return; rows = r; draw(); })
+        .catch(function () { box.innerHTML = '<p style="margin: 0; padding: 16px; font-size: 15px; color: #4A4770">Price history could not be loaded right now.</p>'; ['hi-now', 'hi-chg', 'hi-low'].forEach(function (i) { var e = el(i); if (e) e.textContent = '–'; }); });
+    };
+    if (sel && box) {
+      sel.addEventListener('change', pick);
+      [].forEach.call(document.querySelectorAll('[data-weeks]'), function (b) {
+        b.addEventListener('click', function () {
+          weeks = +b.getAttribute('data-weeks');
+          [].forEach.call(document.querySelectorAll('[data-weeks]'), function (o) {
+            var on = o === b;
+            o.style.background = on ? 'rgba(236,228,255,.95)' : 'rgba(255,255,255,.6)'; o.style.borderColor = on ? '#8B6CF0' : 'rgba(255,255,255,.85)'; o.style.color = on ? '#4A2FBF' : '#15133A';
+          });
+          if (rows.length) draw();
+        });
+      });
+      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (rows.length && box.offsetParent) draw(); }, 200); });
+      // Draw when the GPU view is first shown, so the chart gets its real width.
+      var started = false, start = function () { if (!started && box.offsetParent) { started = true; pick(); } };
+      start(); window.addEventListener('hashchange', function () { setTimeout(start, 50); });
+      document.addEventListener('click', function () { setTimeout(start, 80); });
+    }
+    // Cost calculator, priced from this week's market data unless the user types a price.
+    var cGpu = el('ca-gpu'), cPrice = el('ca-price'), cCount = el('ca-count'), cHours = el('ca-hours'), cDays = el('ca-days'), basis = 'lowest', market = {};
+    var money = function (v) { return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); };
+    var calc = function () {
+      if (!cPrice) return;
+      var p = Math.max(0, +cPrice.value || 0), n = Math.max(0, +cCount.value || 0), h = Math.min(24, Math.max(0, +cHours.value || 0)), d = Math.min(7, Math.max(0, +cDays.value || 0));
+      var hour = p * n, day = hour * h, week = day * d;
+      el('ca-day').textContent = money(day); el('ca-week').textContent = money(week); el('ca-month').textContent = money(week * 52 / 12); el('ca-year').textContent = money(week * 52);
+    };
+    var fill = function () {
+      var m = market[cGpu.value], note = el('ca-note');
+      if (m && m[basis] > 0) { cPrice.value = m[basis].toFixed(2); if (note) note.textContent = 'Price: the ' + (basis === 'lowest' ? 'lowest' : 'median') + ' on-demand ' + m.name + ' listing for the week of ' + m.week + ', from GetDeploying (CC BY 4.0). A month is 4.33 weeks. Excludes storage, network and taxes.'; }
+      calc();
+    };
+    if (cGpu && cPrice) {
+      [cPrice, cCount, cHours, cDays].forEach(function (i) { i.addEventListener('input', calc); });
+      cGpu.addEventListener('change', fill);
+      [].forEach.call(document.querySelectorAll('[data-price]'), function (b) {
+        b.addEventListener('click', function () {
+          basis = b.getAttribute('data-price');
+          [].forEach.call(document.querySelectorAll('[data-price]'), function (o) {
+            var on = o === b;
+            o.style.background = on ? 'rgba(236,228,255,.95)' : 'rgba(255,255,255,.6)'; o.style.borderColor = on ? '#8B6CF0' : 'rgba(255,255,255,.85)'; o.style.color = on ? '#4A2FBF' : '#15133A';
+          });
+          fill();
+        });
+      });
+      calc();
+      getJson('/api/v1/market').then(function (d) {
+        (d.gpus || []).forEach(function (g) { market[g.slug] = { lowest: g.lowest, median: g.median, name: g.name, week: d.week }; });
+      }).catch(function () {
+        return fetch('data/gpu-weekly.csv').then(function (r) { return r.text(); }).then(function (t) {
+          var lines = t.trim().split(/\r?\n/), head = lines.shift().split(','), ix = function (k) { return head.indexOf(k); };
+          lines.forEach(function (l) { var c = l.split(','); market[c[ix('gpu_slug')]] = { lowest: +c[ix('min_price')], median: +c[ix('median_price')], name: c[ix('gpu_slug')].replace(/^nvidia-/, '').toUpperCase(), week: c[ix('date')] }; });
+        });
+      }).then(fill).catch(function () {});
     }
   })();
 
