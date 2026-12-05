@@ -4,11 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum — GPU cloud prices</title>
+<meta name="description" content="Compare live GPU rental prices across clouds: weekly market ranges and in-stock offers per cloud for H100, A100, RTX 4090 and more. Free, no sign-up, with a free API.">
+<meta name="theme-color" content="#2A1B7A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quantum — GPU cloud prices">
+<meta property="og:description" content="Every GPU cloud, one price list, live. Compare GPU rental prices across clouds.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quantum — GPU cloud prices">
+<meta name="twitter:description" content="Every GPU cloud, one price list, live.">
+<meta name="twitter:image" content="/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
 <style>
 html{background:#2A1B7A}
+section,#top{scroll-margin-top:84px}
 @media(max-width:640px){.gt th,.gt td{padding:12px 8px!important;font-size:14px!important}.gt th:first-child,.gt td:first-child{padding-left:14px!important}.gt td:nth-child(2){width:64px}}
 body{margin:0;font-family:Outfit,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}a:hover{opacity:.8}
@@ -29,8 +43,9 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </style>
 </head>
 <body>
-<div id="top" style="min-height: 100vh; background: linear-gradient(165deg, #2A1B7A 0%, #4B2FB8 22%, #A866CF 44%, #F29CC8 64%, #FFB38A 84%, #FFD2B0 100%); color: #fff; overflow: hidden">
-<div style="max-width: 1200px; margin: 0 auto; padding: 22px 20px 0">
+<div id="top" style="min-height: 100vh; background: linear-gradient(165deg, #2A1B7A 0%, #4B2FB8 22%, #A866CF 44%, #F29CC8 64%, #FFB38A 84%, #FFD2B0 100%); color: #fff; overflow-x: clip">
+<div class="navbar" style="position: sticky; top: 0; z-index: 50; background: rgba(36,22,110,.55); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border-bottom: 1px solid rgba(255,255,255,.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px">
 <nav style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 500; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</a>
 <button type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel" style="display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); color: #fff; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -47,18 +62,34 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <a href="#agent" data-go="agent" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Connect an agent</a>
 <a href="#changelog" data-go="changelog" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Changelog</a>
 </div>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 20px">
 <div data-view="home" style="display: block">
-<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 44px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 36px">
 <div class="rise" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
 <h1 style="margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.05; letter-spacing: -.02em">Every GPU cloud,<br>one price list,<br><span style="background: linear-gradient(90deg, #F58FB0, #FFB37A); -webkit-background-clip: text; background-clip: text; color: transparent">live.</span></h1>
 <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum compares live rental prices for GPUs across cloud providers, so you see the cheapest hour before you rent.</p>
 <p id="gpu-summary" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 500; color: #fff"></p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><a href="#gpus" class="btn" style="padding: 0 24px">Compare GPU prices →</a>
 <a href="#agent" id="agent-btn" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Connect an agent</a></div>
-<div id="wallet-msg" aria-live="polite" style="font-size: 14px; min-height: 20px; color: rgba(255,255,255,.9)"></div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0"><img src="hero-mobile.jpg" alt="" style="display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%); mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%)"></div>
 </header>
+<section id="popular" style="margin: 8px 0 28px; padding: 22px; border-radius: 26px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 12px"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Cheapest right now</h2><a href="#gpus" style="font-size: 15px; font-weight: 600; color: #4A2FBF">See all GPU prices →</a></div>
+<div id="cheap-rows" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<template id="cheap-tpl">
+<a href="#gpus" style="display: block; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); color: #15133A">
+<div style="font-size: 13px; color: #4A4770">__LABEL__</div>
+<div style="font-size: 19px; font-weight: 700; margin: 2px 0 6px">__NAME__</div>
+<div style="font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">__PRICE__<span style="font-size: 14px; font-weight: 500; color: #4A4770"> /hr</span></div>
+<div style="font-size: 13px; color: #4A4770; margin-top: 4px">__SUB__</div>
+</a>
+</template>
+</div>
+<p id="cheap-status" style="margin: 10px 2px 0; font-size: 13px; color: #4A4770">Loading live prices…</p>
+</section>
 </div>
 </div>
 <div id="gpu-view" data-view="gpus" style="display: none; max-width: 1200px; margin: 0 auto; padding: 32px 20px 32px; flex-direction: column; gap: 28px">
@@ -193,7 +224,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)">
 <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .1em; color: #4A4770">QUANTUM</div>
 <div style="font-size: 44px; font-weight: 700; margin: 6px 0 10px">$0</div>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Weekly market prices for 10 GPU types</li><li>Live offers from GPU clouds, refreshed every minute</li><li>Search, sort and filter by GPU</li><li>No sign-up and no wallet needed to browse</li></ul>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Weekly market prices for 10 GPU types</li><li>Live offers from GPU clouds, refreshed every minute</li><li>Search, sort and filter by GPU</li><li>No sign-up needed</li></ul>
 </div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)">
 <h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">What you pay a cloud</h3>
@@ -213,7 +244,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Quantum API</h2>
-<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">No key and no sign-up. Any site may call it from a browser. Every answer is JSON and includes the time it was read and the source to credit. Live prices are cached for up to a minute and weekly prices for up to an hour.</p>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">No key and no sign-up, up to 120 requests a minute per IP address (more get a 429 answer with Retry-After). Any site may call it from a browser. Every answer is JSON and includes the time it was read and the source to credit. Live prices are cached for up to a minute and weekly prices for up to an hour.</p>
 <pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>GET /api/v1                 the list of routes
 GET /api/v1/gpus            every GPU type with a live price, cheapest first
 GET /api/v1/offers?gpu=h100&amp;max_price=3&amp;limit=20
@@ -264,10 +295,6 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Each card is one in-stock, on-demand offer: GPU, GPU count, VRAM, cloud, region, stock level and the cloud&#39;s price per hour.</li><li>With All GPUs, the 24 cheapest offers show. Pick a GPU to see all of its offers.</li><li>Prices are read when you open the page and again every minute while it is open. The time of the last read shows next to the picker.</li></ul>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
-<h2 style="margin: 0; font-size: 22px; font-weight: 600">Connect wallet</h2>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Nothing connects when the page opens.</li><li>Connecting takes two approvals in your wallet: the connection, then signing a short message.</li><li>The connection is not remembered after a reload, and nothing on the site uses the wallet yet.</li></ul>
-</section>
-<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Not included in any price</h2>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Storage, data transfer, taxes and committed-use discounts. The cloud sets the final price when you provision. See <a href="#developers" style="color: #4A2FBF; text-decoration: underline">Developers</a> for the data sources.</p>
 </section>
@@ -277,7 +304,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CHANGELOG</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">What changed</h1>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Changes to Quantum, newest first.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">4 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Pricing, Developers, Docs and Changelog pages, each in the menu.</li><li>Data and method section explaining where every number comes from; every menu link now opens its section.</li><li>Market prices covers 10 tracked GPU types, with a saved copy of the latest week as backup.</li><li>Market prices became searchable cards with sorting; page arrows removed.</li><li>Live offers by cloud: a card for each offer, with a GPU picker and the time prices were read.</li><li>GPU prices moved to its own page with weekly market prices.</li><li>Quantum became a live GPU cloud price comparison.</li><li>Earlier the same day, Quantum tracked Elysium tokens and trades; that version was retired.</li></ul></div>
 </section>
 </div>
@@ -315,20 +342,62 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <a href="#gpus" class="btn" style="padding: 0 24px; align-self: flex-start">Compare GPU prices →</a>
 </section>
 </div>
+<div id="terms-view" data-view="terms" style="display: none; max-width: 1200px; margin: 0 auto; padding: 32px 20px 32px; flex-direction: column; gap: 24px">
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>TERMS OF USE</div>
+<h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Terms of use</h1>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Last updated 5 Dec 2026. By using Quantum or its API you agree to these terms.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">What Quantum is</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Quantum shows GPU rental prices collected from public sources. It is information only. Quantum does not rent out GPUs, does not take payments and is not a party to any deal you make with a cloud.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Prices can be wrong or out of date</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Prices come from third parties and change often. They may be late, incomplete or wrong. Always check the price, memory and terms on the cloud before you rent. Quantum is provided as is, without any warranty, and is not liable for decisions made from it.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Using the API</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>The API is free and needs no key. Each address may make up to 120 requests a minute; more get a 429 answer.</li><li>Do not use it in a way that harms the service or the sources behind it.</li><li>The data is licensed CC BY 4.0 by its sources. When you publish it, credit United Compute (unitedcompute.ai) or GetDeploying (getdeploying.com/gpus) as each answer names.</li><li>The API may change or stop. Breaking changes go into a new version path.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Changes</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">These terms may change. The date at the top shows the latest version, and the Changelog lists changes to the site.</p>
+</section>
+</div>
+<div id="privacy-view" data-view="privacy" style="display: none; max-width: 1200px; margin: 0 auto; padding: 32px 20px 32px; flex-direction: column; gap: 24px">
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>PRIVACY</div>
+<h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Privacy</h1>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Last updated 5 Dec 2026. Quantum has no accounts and asks for no personal details.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">What we collect</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>No sign-up, no cookies, no tracking or analytics scripts.</li><li>Your browser loads prices from the Quantum API, and on fallback from United Compute and GetDeploying directly. Those services see your IP address as any website does.</li><li>The site is hosted on Vercel, which keeps standard request logs (such as IP address, time and page) to run and protect the service.</li><li>The API counts requests per IP address for about a minute to enforce its limit. The count is not stored.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Fonts</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Fonts load from Google Fonts, which receives your IP address when they load.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Changes</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">If this changes, for example when accounts or payments are added, this page will say so before it happens.</p>
+</section>
+</div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px 28px; color: #15133A">
 <div data-view="home" style="display: block">
 <section id="cta" class="cta" style="border-radius: 28px; overflow: hidden; color: #fff; display: flex; flex-wrap: wrap; align-items: center; box-shadow: 0 20px 50px rgba(40,20,110,.25)">
 <div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
 <div style="font-size: 12px; font-weight: 600; letter-spacing: .12em">READY TO GET STARTED?</div>
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15">Let's build something <em style="color: #FFC9A3">extraordinary</em> together.</h2>
-<button type="button" class="btn" data-wallet style="border: 0; font-family: inherit; cursor: pointer; padding: 0 24px"><b data-wl style="font-weight: 500">Connect wallet</b></button>
+<a href="#gpus" class="btn" style="padding: 0 24px">Compare GPU prices →</a>
 </div>
 <img class="ring" src="ring.jpg" alt="" style="flex: 1 1 320px; min-width: 0; max-width: 480px; width: 100%; height: auto; display: block; margin-left: auto">
 </section>
 </div>
-<footer id="footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 26px 6px 0; font-size: 14px">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</div>
-<span>© 2026 Quantum</span>
+<footer id="footer" style="display: flex; flex-direction: column; gap: 14px; padding: 26px 6px 0; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px"><div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</div><nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="#gpus" style="color: #15133A; text-decoration: none; padding: 6px 0">GPU prices</a><a href="#developers" style="color: #15133A; text-decoration: none; padding: 6px 0">Developers</a><a href="#docs" style="color: #15133A; text-decoration: none; padding: 6px 0">Docs</a><a href="#pricing" style="color: #15133A; text-decoration: none; padding: 6px 0">Pricing</a><a href="#changelog" style="color: #15133A; text-decoration: none; padding: 6px 0">Changelog</a><a href="#terms" style="color: #15133A; text-decoration: none; padding: 6px 0">Terms</a><a href="#privacy" style="color: #15133A; text-decoration: none; padding: 6px 0">Privacy</a></nav></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 12px; border-top: 1px solid rgba(21,19,58,.18); color: #3A375F"><span>© 2026 Quantum</span><span>Price data: United Compute and GetDeploying, CC BY 4.0</span></div>
 </footer>
 </div>
 </div>
@@ -364,17 +433,27 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   // GPU list from United Compute (CC BY 4.0): powers the hero summary and the GPU picker.
   var gpus = [], sumEl = el('gpu-summary'), sel = el('oc-gpu');
   ownFirst('/api/v1/gpus', function (d) {
-    return { gpus: (d.gpus || []).map(function (g) { return { id: g.id, name: g.name, vendor: g.vendor, vram_gb: g.vram_gb, cheapest_price_per_hour: g.cheapest_per_hour }; }) };
+    return { gpus: (d.gpus || []).map(function (g) { return { id: g.id, name: g.name, vendor: g.vendor, vram_gb: g.vram_gb, cheapest_price_per_hour: g.cheapest_per_hour, providers_in_stock: g.clouds_in_stock }; }) };
   }, 'https://unitedcompute.ai/api/v1/gpus').then(function (d) {
     gpus = (d.gpus || []).filter(function (g) { return g && g.cheapest_price_per_hour > 0; });
     if (sumEl && gpus.length) {
       var low = gpus.slice().sort(function (x, y) { return x.cheapest_price_per_hour - y.cheapest_price_per_hour; })[0];
       sumEl.textContent = 'Live now: ' + gpus.length + ' GPU types, from ' + usd(low.cheapest_price_per_hour) + '/hr (' + String(low.name || '') + ').';
     }
+    // Home: cheapest live price for three popular GPUs.
+    var cheapRows = el('cheap-rows'), cheapTpl = el('cheap-tpl'), cheapNote = el('cheap-status');
+    if (cheapRows && cheapTpl) {
+      var picks = [['H100', 'Training and large models'], ['A100', 'Fine-tuning and inference'], ['RTX 4090', 'Small models on a budget']];
+      cheapRows.innerHTML = picks.map(function (p) {
+        var g = gpus.filter(function (x) { return String(x.name || '').indexOf(p[0]) === 0; }).sort(function (a, b) { return a.cheapest_price_per_hour - b.cheapest_price_per_hour; })[0];
+        return g ? fill(cheapTpl.innerHTML, { LABEL: p[1], NAME: g.name, PRICE: usd(g.cheapest_price_per_hour), SUB: (g.vram_gb ? g.vram_gb + ' GB · ' : '') + (g.providers_in_stock || 0) + ' clouds in stock' }) : '';
+      }).join('');
+      if (cheapNote) cheapNote.textContent = 'Cheapest in-stock on-demand price per GPU hour, read live.';
+    }
     if (sel) gpus.slice().sort(function (x, y) { return String(x.name).localeCompare(String(y.name)); }).forEach(function (g) {
       var o = document.createElement('option'); o.value = g.id; o.textContent = String(g.name || g.id).slice(0, 32); sel.appendChild(o);
     });
-  }).catch(function () {});
+  }).catch(function () { var n = el('cheap-status'); if (n) n.textContent = 'Live prices could not be loaded right now.'; });
   // Live offers by cloud: every in-stock on-demand offer, cheapest first, 12 cards a page.
   var ocCards = el('oc-cards'), ocTplEl = el('oc-tpl');
   if (ocCards && ocTplEl) {
@@ -507,7 +586,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   // Two views in one page: #gpus shows GPU prices, anything else shows Home.
   var route = function () {
     // #gpus and its sections open the GPU view; #pricing, #developers, #docs, #changelog open their own view; anything else is Home.
-    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1 }, pages = { '#pricing': 'pricing', '#developers': 'developers', '#docs': 'docs', '#changelog': 'changelog', '#agent': 'agent' };
+    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1 }, pages = { '#pricing': 'pricing', '#developers': 'developers', '#docs': 'docs', '#changelog': 'changelog', '#agent': 'agent', '#terms': 'terms', '#privacy': 'privacy' };
     var view = h === '#gpus' || inGpu[h] ? 'gpus' : pages[h] || 'home';
     [].forEach.call(document.querySelectorAll('[data-view]'), function (v) {
       var on = v.getAttribute('data-view') === view;

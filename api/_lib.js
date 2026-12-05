@@ -37,11 +37,41 @@ function send(res, status, body, cacheSeconds) {
   res.end(JSON.stringify(body));
 }
 
-// Answers CORS preflight and rejects anything but GET. Returns true when the request was handled.
+// Request limit: LIMIT requests per WINDOW_MS for each IP address.
+// Counts live in this function instance's memory, so the limit is per instance and resets on a cold start.
+// Answers served from Vercel's edge cache never reach the function and do not count.
+const LIMIT = 120;
+const WINDOW_MS = 60 * 1000;
+const hits = new Map();
+
+function clientIp(req) {
+  const h = req.headers || {};
+  return String(h['x-real-ip'] || String(h['x-forwarded-for'] || '').split(',')[0] || 'unknown').trim();
+}
+
+function overLimit(req, res) {
+  const now = Date.now();
+  if (hits.size > 5000) { for (const [k, v] of hits) if (v.reset <= now) hits.delete(k); }
+  const ip = clientIp(req);
+  let h = hits.get(ip);
+  if (!h || h.reset <= now) { h = { count: 0, reset: now + WINDOW_MS }; hits.set(ip, h); }
+  h.count += 1;
+  res.setHeader('X-RateLimit-Limit', String(LIMIT));
+  res.setHeader('X-RateLimit-Remaining', String(Math.max(0, LIMIT - h.count)));
+  if (h.count > LIMIT) {
+    res.setHeader('Retry-After', String(Math.ceil((h.reset - now) / 1000)));
+    send(res, 429, { error: 'Too many requests. The limit is ' + LIMIT + ' a minute per IP address.' }, 0);
+    return true;
+  }
+  return false;
+}
+
+// Answers CORS preflight, rejects anything but GET and enforces the request limit.
+// Returns true when the request was already answered.
 function preflight(req, res) {
   if (req.method === 'OPTIONS') { send(res, 204, {}, 0); return true; }
   if (req.method !== 'GET') { send(res, 405, { error: 'Only GET is supported.' }, 0); return true; }
-  return false;
+  return overLimit(req, res);
 }
 
 async function getJson(url, timeoutMs) {
