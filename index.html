@@ -44,6 +44,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <a href="#pricing" data-go="pricing" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Pricing</a>
 <a href="#developers" data-go="developers" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Developers</a>
 <a href="#docs" data-go="docs" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Docs</a>
+<a href="#agent" data-go="agent" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Connect an agent</a>
 <a href="#changelog" data-go="changelog" style="display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; color: #15133A">Changelog</a>
 </div>
 <div data-view="home" style="display: block">
@@ -53,7 +54,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.9)">Quantum compares live rental prices for GPUs across cloud providers, so you see the cheapest hour before you rent.</p>
 <p id="gpu-summary" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 500; color: #fff"></p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><a href="#gpus" class="btn" style="padding: 0 24px">Compare GPU prices →</a>
-<button type="button" id="agent-btn" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Connect an agent</button></div>
+<a href="#agent" id="agent-btn" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Connect an agent</a></div>
 <div id="wallet-msg" aria-live="polite" style="font-size: 14px; min-height: 20px; color: rgba(255,255,255,.9)"></div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0"><img src="hero-mobile.jpg" alt="" style="display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%); mask-image: radial-gradient(ellipse at 52% 50%, #000 52%, transparent 74%)"></div>
@@ -265,6 +266,40 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">4 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Pricing, Developers, Docs and Changelog pages, each in the menu.</li><li>Data and method section explaining where every number comes from; every menu link now opens its section.</li><li>Market prices covers 10 tracked GPU types, with a saved copy of the latest week as backup.</li><li>Market prices became searchable cards with sorting; page arrows removed.</li><li>Live offers by cloud: a card for each offer, with a GPU picker and the time prices were read.</li><li>GPU prices moved to its own page with weekly market prices.</li><li>Quantum became a live GPU cloud price comparison.</li><li>Earlier the same day, Quantum tracked Elysium tokens and trades; that version was retired.</li></ul></div>
 </section>
 </div>
+<div id="agent-view" data-view="agent" style="display: none; max-width: 1200px; margin: 0 auto; padding: 32px 20px 32px; flex-direction: column; gap: 24px">
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CONNECT AN AGENT</div>
+<h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Give your AI agent live GPU prices</h1>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Your agent can look up the same live GPU offers this site shows, then answer questions like which cloud has the cheapest H100 right now. Quantum has no agent server of its own yet, so these steps use the public source behind the Live offers section.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">1. Add the MCP server</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">For agents that support MCP, such as Claude Code, Codex and Cursor. No API key needed.</p>
+<div style="display: flex; align-items: stretch; gap: 8px; margin-top: 4px">
+<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code id="agent-mcp">npx add-mcp 'https://unitedcompute.ai/mcp'</code></pre>
+<button type="button" data-copy="agent-mcp" style="flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(21,19,58,.15); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 14px; cursor: pointer">Copy</button>
+</div>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Your agent then gets tools to search offers, list GPUs, look up one GPU and list providers.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">2. Or call the API directly</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">For agents or scripts that can fetch a URL. Prices are in USD per GPU-hour, excluding VAT, and update about every 15 minutes.</p>
+<div style="display: flex; align-items: stretch; gap: 8px; margin-top: 4px">
+<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code id="agent-api">GET https://unitedcompute.ai/api/v1/offers?gpu=h100&amp;limit=5</code></pre>
+<button type="button" data-copy="agent-api" style="flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(21,19,58,.15); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 14px; cursor: pointer">Copy</button>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">3. Ask your agent</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Paste a prompt like this one:</p>
+<div style="display: flex; align-items: stretch; gap: 8px; margin-top: 4px">
+<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A; white-space: pre-wrap"><code id="agent-prompt">Find the cheapest in-stock on-demand H100 offer right now. List the cloud, region and price per hour, and the next two cheapest.</code></pre>
+<button type="button" data-copy="agent-prompt" style="flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(21,19,58,.15); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 14px; cursor: pointer">Copy</button>
+</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>The agent only reads prices. Renting still happens on the cloud you choose, at its price.</li><li>The data is from United Compute under CC BY 4.0. Credit them and link to unitedcompute.ai if you publish it.</li></ul>
+<a href="#gpus" class="btn" style="padding: 0 24px; align-self: flex-start">Compare GPU prices →</a>
+</section>
+</div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px 28px; color: #15133A">
 <div data-view="home" style="display: block">
 <section id="cta" class="cta" style="border-radius: 28px; overflow: hidden; color: #fff; display: flex; flex-wrap: wrap; align-items: center; box-shadow: 0 20px 50px rgba(40,20,110,.25)">
@@ -431,7 +466,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   var setMenu = function (open) { if (!menuBtn || !menuPanel) return; menuPanel.style.display = open ? 'flex' : 'none'; menuBtn.setAttribute('aria-expanded', String(open)); };
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menuPanel.style.display === 'none'); });
   // Every menu link opens its place. Clicking the link of the hash already shown fires no hashchange, so route again by hand.
-  [].forEach.call(document.querySelectorAll('[data-go], a[href="#gpus"]'), function (a) {
+  [].forEach.call(document.querySelectorAll('[data-go], a[href="#gpus"], a[href="#agent"]'), function (a) {
     a.addEventListener('click', function (e) {
       setMenu(false);
       if (a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
@@ -441,7 +476,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   // Two views in one page: #gpus shows GPU prices, anything else shows Home.
   var route = function () {
     // #gpus and its sections open the GPU view; #pricing, #developers, #docs, #changelog open their own view; anything else is Home.
-    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1 }, pages = { '#pricing': 'pricing', '#developers': 'developers', '#docs': 'docs', '#changelog': 'changelog' };
+    var h = location.hash, inGpu = { '#market': 1, '#features': 1, '#method': 1 }, pages = { '#pricing': 'pricing', '#developers': 'developers', '#docs': 'docs', '#changelog': 'changelog', '#agent': 'agent' };
     var view = h === '#gpus' || inGpu[h] ? 'gpus' : pages[h] || 'home';
     [].forEach.call(document.querySelectorAll('[data-view]'), function (v) {
       var on = v.getAttribute('data-view') === view;
@@ -452,8 +487,14 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   };
   window.addEventListener('hashchange', route);
   route();
-  var agentBtn = el('agent-btn');
-  if (agentBtn) agentBtn.addEventListener('click', function () { var m = el('wallet-msg'); if (m) m.textContent = 'Agent connections are coming soon.'; });
+  // Copy buttons on the agent page: each copies the text of the element its data-copy names.
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var src = el(b.getAttribute('data-copy'));
+      if (!src || !navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(src.textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }, function () {});
+    });
+  });
   // Wallet: never connects on page load. Connecting takes two approvals: the connection request, then a signed message.
   var walletBtns = [].slice.call(document.querySelectorAll('[data-wallet]')), walletMsg = el('wallet-msg'), wallet = null, connecting = false;
   var showWallet = function (msg) {
