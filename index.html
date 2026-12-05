@@ -91,6 +91,50 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 </div>
 <p id="cheap-status" style="margin: 10px 2px 0; font-size: 13px; color: #4A4770">Loading live prices…</p>
 </section>
+<section id="explorer" style="margin: 0 0 28px; border-radius: 26px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7); overflow: hidden">
+<div role="tablist" aria-label="Price explorer" style="display: flex; gap: 4px; padding: 6px 14px 0; border-bottom: 1px solid rgba(21,19,58,.1); overflow-x: auto">
+<button type="button" role="tab" data-tab="models" aria-selected="true" style="min-height: 52px; padding: 0 16px; border: 0; border-bottom: 3px solid #6A4BE0; background: transparent; color: #15133A; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Models</button>
+<button type="button" role="tab" data-tab="gpus" aria-selected="false" style="min-height: 52px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #5A5780; font: inherit; font-size: 18px; font-weight: 500; cursor: pointer">GPUs</button>
+<button type="button" role="tab" data-tab="agents" aria-selected="false" style="min-height: 52px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #5A5780; font: inherit; font-size: 18px; font-weight: 500; cursor: pointer">Agents</button>
+</div>
+<div style="padding: 22px 20px 24px">
+<div data-panel="models" style="display: flex; flex-direction: column; gap: 14px">
+<label for="ex-prompt" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770">PROMPT</label>
+<textarea id="ex-prompt" rows="3" style="box-sizing: border-box; width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical">Explain in three short paragraphs how a GPU speeds up model training.</textarea>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #4A4770"><span style="letter-spacing: .14em">MODEL</span><span>price per answer, live</span></div>
+<div id="ex-models" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 15px; color: #4A4770">Loading model prices…</p></div>
+<p id="ex-models-note" style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A4770">The newest model from each of 8 AI labs. An answer is estimated as your prompt plus 500 words of reply; real token counts vary by model.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-top: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 600">Quote preview</h3><span id="ex-models-meta" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #4A4770">/api/v1/models</span></div>
+<pre id="ex-quote" style="margin: 0; padding: 16px; overflow-x: auto; border-radius: 16px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.6; color: #15133A; white-space: pre-wrap; word-break: break-word">Loading…</pre>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a id="ex-open" href="https://openrouter.ai/models" target="_blank" rel="noopener" class="btn" style="padding: 0 22px">Open model →</a><a href="https://openrouter.ai/models" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(21,19,58,.18); background: rgba(255,255,255,.6); color: #15133A; font-size: 15px; font-weight: 500">All models</a></div>
+<p style="margin: 0; font-size: 13px; color: #4A4770">Model prices: <a href="https://openrouter.ai/models" target="_blank" rel="noopener" style="color: #15133A">OpenRouter</a>, USD per 1M tokens. Quantum does not run models; you pay the provider directly.</p>
+</div>
+<div data-panel="gpus" style="display: none; flex-direction: column; gap: 14px">
+<label for="ex-gpu" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770">GPU</label>
+<select id="ex-gpu" style="min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 16px"><option value="h100">H100</option></select>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #4A4770"><span style="letter-spacing: .14em">CHEAPEST</span><span>price per GPU-hour, live</span></div>
+<div id="ex-offers" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 15px; color: #4A4770">Loading offers…</p></div>
+<h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 600">Quote preview</h3>
+<pre id="ex-gquote" style="margin: 0; padding: 16px; overflow-x: auto; border-radius: 16px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.6; color: #15133A; white-space: pre-wrap; word-break: break-word">Loading…</pre>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#features" class="btn" style="padding: 0 22px">See all live offers →</a></div>
+<p style="margin: 0; font-size: 13px; color: #4A4770">GPU prices: United Compute, CC BY 4.0. On-demand, in stock, excluding VAT.</p>
+</div>
+<div data-panel="agents" style="display: none; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A375F">Let an AI agent look up these prices for you. It reads prices only; renting still happens on the cloud you pick.</p>
+<pre style="margin: 0; padding: 16px; overflow-x: auto; border-radius: 16px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.6; color: #15133A; white-space: pre-wrap; word-break: break-word"># 1. add the MCP server (no key)
+npx add-mcp 'https://unitedcompute.ai/mcp'
+
+# 2. or call the Quantum API
+GET /api/v1/offers?gpu=h100&amp;limit=5
+GET /api/v1/models
+
+# 3. ask your agent
+Find the cheapest in-stock H100 right now,
+and the cheapest model for a short answer.</pre>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#agent" class="btn" style="padding: 0 22px">Connect an agent →</a></div>
+</div>
+</div>
+</section>
 </div>
 </div>
 <div id="gpu-view" data-view="gpus" style="display: none; max-width: 1200px; margin: 0 auto; padding: 32px 20px 32px; flex-direction: column; gap: 28px">
@@ -241,7 +285,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>DEVELOPERS</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Build on the same data</h1>
-<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Quantum has its own free API, and this site reads from it. Behind it are two public sources, which you can also call directly. Both are licensed CC BY 4.0, so credit the source and link to it when you reuse the data.</p>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Quantum has its own free API, and this site reads from it. Behind it are public sources, which you can also call directly. The two GPU price sources below are licensed CC BY 4.0, so credit the source and link to it when you reuse the data. Model prices come from OpenRouter's public model list.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Quantum API</h2>
@@ -251,7 +295,8 @@ GET /api/v1/gpus            every GPU type with a live price, cheapest first
 GET /api/v1/offers?gpu=h100&amp;max_price=3&amp;limit=20
                             in-stock on-demand offers per cloud
 GET /api/v1/market          weekly lowest, median and highest for 10 GPU types
-GET /api/v1/market?all=1    the same for every GPU type</code></pre>
+GET /api/v1/market?all=1    the same for every GPU type
+GET /api/v1/models          AI model prices per 1M tokens (OpenRouter)</code></pre>
 <pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>const res = await fetch('/api/v1/offers?gpu=h100&amp;limit=5');
 const { offers } = await res.json();
 for (const o of offers) console.log(o.cloud, o.price_per_hour);</code></pre>
@@ -305,7 +350,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CHANGELOG</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">What changed</h1>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Changes to Quantum, newest first.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Roadmap page with plans for Quantum, in the menu and footer.</li><li>The saved copy of weekly prices now updates itself: checked daily, saved when a new week arrives.</li><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Price explorer on the home page: live AI model prices per answer (from OpenRouter), the cheapest offers for any GPU, and agent setup, each with a quote preview.</li><li>New API route /api/v1/models with model prices per 1M tokens.</li><li>Roadmap page with plans for Quantum, in the menu and footer.</li><li>The saved copy of weekly prices now updates itself: checked daily, saved when a new week arrives.</li><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li><li>Cheapest live prices for H100, A100 and RTX 4090 on the home page.</li><li>The menu bar stays at the top while you scroll; footer links to every page; new Terms of use and Privacy pages.</li><li>The API now limits each IP address to 120 requests a minute.</li><li>The unused Connect wallet button was removed.</li></ul></div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">4 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Pricing, Developers, Docs and Changelog pages, each in the menu.</li><li>Data and method section explaining where every number comes from; every menu link now opens its section.</li><li>Market prices now covers 10 tracked GPU types, with a saved copy of the latest week as backup.</li><li>Market prices became searchable cards with sorting; page arrows removed.</li><li>Live offers by cloud: a card for each offer, with a GPU picker and the time prices were read.</li><li>GPU prices moved to its own page with weekly market prices.</li><li>Quantum became a live GPU cloud price comparison.</li></ul></div>
 </section>
 </div>
@@ -385,7 +430,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">What we collect</h2>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>No sign-up, no cookies, no tracking or analytics scripts.</li><li>Your browser loads prices from the Quantum API, and on fallback from United Compute and GetDeploying directly. Those services see your IP address as any website does.</li><li>The site is hosted on Vercel, which keeps standard request logs (such as IP address, time and page) to run and protect the service.</li><li>The API counts requests per IP address for about a minute to enforce its limit. The count is not stored.</li></ul>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>No sign-up, no cookies, no tracking or analytics scripts.</li><li>Your browser loads prices from the Quantum API, and on fallback from United Compute, GetDeploying and OpenRouter directly. Those services see your IP address as any website does.</li><li>The site is hosted on Vercel, which keeps standard request logs (such as IP address, time and page) to run and protect the service.</li><li>The API counts requests per IP address for about a minute to enforce its limit. The count is not stored.</li></ul>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Fonts</h2>
@@ -409,7 +454,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 </div>
 <footer id="footer" style="display: flex; flex-direction: column; gap: 14px; padding: 26px 6px 0; font-size: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px"><div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: .06em"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></svg>QUANTUM</div><nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 18px"><a href="#gpus" style="color: #15133A; text-decoration: none; padding: 6px 0">GPU prices</a><a href="#developers" style="color: #15133A; text-decoration: none; padding: 6px 0">Developers</a><a href="#docs" style="color: #15133A; text-decoration: none; padding: 6px 0">Docs</a><a href="#pricing" style="color: #15133A; text-decoration: none; padding: 6px 0">Pricing</a><a href="#changelog" style="color: #15133A; text-decoration: none; padding: 6px 0">Changelog</a><a href="#roadmap" style="color: #15133A; text-decoration: none; padding: 6px 0">Roadmap</a><a href="#terms" style="color: #15133A; text-decoration: none; padding: 6px 0">Terms</a><a href="#privacy" style="color: #15133A; text-decoration: none; padding: 6px 0">Privacy</a></nav></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 12px; border-top: 1px solid rgba(21,19,58,.18); color: #3A375F"><span>© 2026 Quantum</span><span>Price data: United Compute and GetDeploying, CC BY 4.0</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 12px; border-top: 1px solid rgba(21,19,58,.18); color: #3A375F"><span>© 2026 Quantum</span><span>Price data: United Compute and GetDeploying, CC BY 4.0. Model prices: OpenRouter</span></div>
 </footer>
 </div>
 </div>
@@ -650,6 +695,103 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
     e.preventDefault();
     document.getElementById('thanks').textContent = 'Thanks \u2014 you are on the list.';
   });
+  // Home price explorer: Models / GPUs / Agents tabs.
+  (function () {
+    var box = el('explorer');
+    if (!box) return;
+    var tabs = box.querySelectorAll('[data-tab]'), panels = box.querySelectorAll('[data-panel]');
+    var showTab = function (name) {
+      [].forEach.call(tabs, function (t) {
+        var on = t.getAttribute('data-tab') === name;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.style.borderBottomColor = on ? '#6A4BE0' : 'transparent';
+        t.style.color = on ? '#15133A' : '#5A5780';
+        t.style.fontWeight = on ? 600 : 500;
+      });
+      [].forEach.call(panels, function (p) { p.style.display = p.getAttribute('data-panel') === name ? 'flex' : 'none'; });
+      if (name === 'gpus') gLoad();
+    };
+    [].forEach.call(tabs, function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); }); });
+    var hhmm = function () { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
+    var money = function (v) { return v >= 0.01 ? '$' + v.toFixed(v >= 1 ? 2 : 3) : '$' + v.toPrecision(2).replace(/0+$/, ''); };
+    var card = function (on) { return 'display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; text-align: left; font: inherit; color: #15133A; cursor: pointer; border: 1px solid ' + (on ? '#8B6CF0' : 'rgba(255,255,255,.85)') + '; background: ' + (on ? 'rgba(236,228,255,.9)' : 'rgba(255,255,255,.62)'); };
+    // Models: newest paid text model from 8 labs, from /api/v1/models or OpenRouter directly.
+    var LABS = { 'openai': 'OpenAI', 'anthropic': 'Anthropic', 'google': 'Google', 'x-ai': 'xAI', 'deepseek': 'DeepSeek', 'meta-llama': 'Meta', 'mistralai': 'Mistral AI', 'qwen': 'Qwen' };
+    var REPLY = 650; // about 500 words
+    var models = [], pick = 0, mRead = '';
+    var mList = el('ex-models'), quote = el('ex-quote'), prompt = el('ex-prompt'), openBtn = el('ex-open');
+    var fromOpenRouter = function (d) {
+      var all = (d.data || []).filter(function (m) {
+        var out = (m.architecture || {}).output_modalities || [];
+        return m.id && m.id.indexOf(':free') < 0 && out.length === 1 && out[0] === 'text' && +((m.pricing || {}).completion) > 0;
+      }).sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+      return { models: Object.keys(LABS).map(function (lab) { return all.filter(function (m) { return m.id.split('/')[0] === lab; })[0]; }).filter(Boolean).map(function (m) {
+        return { id: m.id, name: String(m.name || m.id).replace(/^[^:]+:\s*/, ''), lab: m.id.split('/')[0], input_per_mtok: +m.pricing.prompt * 1e6, output_per_mtok: +m.pricing.completion * 1e6, url: 'https://openrouter.ai/' + m.id };
+      }) };
+    };
+    var tokIn = function () { return Math.max(1, Math.ceil(String(prompt ? prompt.value : '').length / 4)); };
+    var cost = function (m) { return (tokIn() * m.input_per_mtok + REPLY * m.output_per_mtok) / 1e6; };
+    var mRender = function () {
+      if (!mList) return;
+      if (!models.length) return;
+      mList.innerHTML = models.map(function (m, i) {
+        return '<button type="button" data-m="' + i + '" aria-pressed="' + (i === pick) + '" style="' + card(i === pick) + '">' +
+          '<span style="min-width: 0"><span style="display: block; font-size: 17px; font-weight: 600">' + esc(m.name) + '</span><span style="display: block; font-size: 14px; color: #4A4770">' + esc(LABS[m.lab] || m.lab) + '</span></span>' +
+          '<span style="text-align: right; flex: none"><span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 600; color: ' + (i === pick ? '#4A2FBF' : '#15133A') + '">' + money(cost(m)) + '</span><span style="display: block; font-size: 13px; color: #4A4770">per answer</span></span></button>';
+      }).join('');
+      var m = models[pick];
+      if (quote) quote.textContent = '# 1. ask Quantum\nGET /api/v1/models?id=' + m.id + '\n\n# 2. live answer\nmodel      ' + m.name + ' (' + (LABS[m.lab] || m.lab) + ')\ninput      ' + money(m.input_per_mtok) + ' per 1M tokens\noutput     ' + money(m.output_per_mtok) + ' per 1M tokens\ntokens     ~' + tokIn() + ' in, ' + REPLY + ' out\nestimate   ' + money(cost(m)) + ' per answer\nsource     OpenRouter, read ' + mRead;
+      if (openBtn) { openBtn.href = m.url; openBtn.textContent = 'Open ' + m.name + ' →'; }
+    };
+    if (mList) {
+      mList.addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) { pick = +b.getAttribute('data-m'); mRender(); } });
+      ownFirst('/api/v1/models', function (d) { if (!d.models || !d.models.length) throw new Error('empty'); return d; }, 'https://openrouter.ai/api/v1/models')
+        .then(function (d) { return d.models ? d : fromOpenRouter(d); })
+        .then(function (d) {
+          models = (d.models || []).filter(function (m) { return m.output_per_mtok > 0; });
+          if (!models.length) throw new Error('none');
+          mRead = hhmm(); mRender();
+        }).catch(function () {
+          mList.innerHTML = '<p style="margin: 0; font-size: 15px; color: #4A4770">Model prices could not be loaded right now.</p>';
+          if (quote) quote.textContent = 'GET /api/v1/models\n\nNo answer right now. Try again in a minute.';
+        });
+      if (prompt) prompt.addEventListener('input', mRender);
+    }
+    // GPUs: the 5 cheapest in-stock offers for one GPU.
+    var gSel = el('ex-gpu'), gList = el('ex-offers'), gQuote = el('ex-gquote'), gBusy = false, gDone = '';
+    var gLoad = function () {
+      if (!gSel || !gList || gBusy || gDone === gSel.value) return;
+      var want = gSel.value; gBusy = true; gList.innerHTML = '<p style="margin: 0; font-size: 15px; color: #4A4770">Loading offers…</p>';
+      var q = 'gpu=' + encodeURIComponent(want) + '&limit=5';
+      ownFirst('/api/v1/offers?' + q, function (d) { return d; }, 'https://unitedcompute.ai/api/v1/offers?' + q)
+        .then(function (d) {
+          var list = (d.offers || []).map(function (o) { return { name: o.gpu_name || o.gpu || want, count: o.gpu_count || 1, cloud: o.cloud || o.provider_name || '', region: (o.regions && o.regions[0]) || o.region || '', price: +o.price_per_hour }; })
+            .filter(function (o) { return o.price > 0; }).sort(function (a, b) { return a.price - b.price; }).slice(0, 5);
+          gDone = want;
+          if (!list.length) { gList.innerHTML = '<p style="margin: 0; font-size: 15px; color: #4A4770">No in-stock offers for this GPU right now.</p>'; if (gQuote) gQuote.textContent = 'GET /api/v1/offers?' + q + '\n\nNo in-stock offers right now.'; return; }
+          gList.innerHTML = list.map(function (o, i) {
+            return '<div style="' + card(i === 0) + '; cursor: default"><span style="min-width: 0"><span style="display: block; font-size: 17px; font-weight: 600">' + esc(o.cloud) + '</span><span style="display: block; font-size: 14px; color: #4A4770">' + esc(o.count + '× ' + o.name + (o.region ? ' · ' + o.region : '')) + '</span></span>' +
+              '<span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; font-weight: 600; color: ' + (i === 0 ? '#4A2FBF' : '#15133A') + '">' + usd(o.price) + '/hr</span></div>';
+          }).join('');
+          var b = list[0];
+          if (gQuote) gQuote.textContent = '# 1. ask Quantum\nGET /api/v1/offers?' + q + '\n\n# 2. cheapest in stock\ngpu        ' + b.name + '\ncloud      ' + b.cloud + (b.region ? '\nregion     ' + b.region : '') + '\nprice      ' + usd(b.price) + ' per GPU-hour\nmonth      ' + usd(b.price * 730) + ' per GPU, nonstop\nsource     United Compute, read ' + hhmm();
+        }).catch(function () {
+          gList.innerHTML = '<p style="margin: 0; font-size: 15px; color: #4A4770">Live offers could not be loaded right now.</p>';
+          if (gQuote) gQuote.textContent = 'GET /api/v1/offers?' + q + '\n\nNo answer right now. Try again in a minute.';
+        }).then(function () { gBusy = false; });
+    };
+    if (gSel) gSel.addEventListener('change', function () { gDone = ''; gLoad(); });
+    // Fill the GPU picker from the same live GPU list as the rest of the page.
+    ownFirst('/api/v1/gpus', function (d) { return { gpus: (d.gpus || []).map(function (g) { return { id: g.id, name: g.name }; }) }; }, 'https://unitedcompute.ai/api/v1/gpus').then(function (d) {
+      var list = (d.gpus || []).filter(function (g) { return g && g.id; });
+      if (!gSel || !list.length) return;
+      var keep = gSel.value;
+      gSel.innerHTML = list.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(String(g.name || g.id).slice(0, 40)) + '</option>'; }).join('');
+      var h = list.filter(function (g) { return String(g.name).indexOf('H100') === 0 || g.id === keep; })[0];
+      if (h) gSel.value = h.id;
+    }).catch(function () {});
+  })();
+
 })();
 </script>
 </body>

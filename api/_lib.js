@@ -2,6 +2,7 @@
 // Files in /api that start with "_" are not deployed as routes.
 
 const UC = 'https://unitedcompute.ai/api/v1';
+const OR_MODELS = 'https://openrouter.ai/api/v1/models';
 const GD_WEEKLY = 'https://getdeploying.com/dataset/gpu-prices/weekly.csv';
 
 const SOURCES = {
@@ -10,6 +11,12 @@ const SOURCES = {
     url: 'https://unitedcompute.ai',
     license: 'CC BY 4.0',
     note: 'Live cloud GPU offers. Credit United Compute and link to unitedcompute.ai when you reuse this data.'
+  },
+  models: {
+    name: 'OpenRouter',
+    url: 'https://openrouter.ai/models',
+    license: 'Public model list',
+    note: 'AI model prices per token as listed by OpenRouter. Check openrouter.ai for the final price.'
   },
   market: {
     name: 'GetDeploying, GPU rental price history',
@@ -119,4 +126,4 @@ function gpuName(slug) {
   };
 }
 
-module.exports = { UC, GD_WEEKLY, SOURCES, TRACKED, send, preflight, getJson, getText, num, parseWeekly, gpuName };
+module.exports = { OR_MODELS, UC, GD_WEEKLY, SOURCES, TRACKED, send, preflight, getJson, getText, num, parseWeekly, gpuName };
