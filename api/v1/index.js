@@ -1,11 +1,11 @@
 // GET /api/v1
-// Lists the Quantum API routes.
+// Lists the Tenzo API routes.
 const { SOURCES, send, preflight } = require('../_lib');
 
 module.exports = (req, res) => {
   if (preflight(req, res)) return;
   send(res, 200, {
-    name: 'Quantum API',
+    name: 'Tenzo API',
     version: '1',
     auth: 'None. Free to call.',
     routes: {

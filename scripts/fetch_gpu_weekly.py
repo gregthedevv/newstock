@@ -12,7 +12,7 @@ import urllib.request
 URL = "https://getdeploying.com/dataset/gpu-prices/weekly.csv"
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "gpu-weekly.csv")
 
-req = urllib.request.Request(URL, headers={"User-Agent": "quantum-gpu-prices/1.0"})
+req = urllib.request.Request(URL, headers={"User-Agent": "tenzo-gpu-prices/1.0"})
 with urllib.request.urlopen(req, timeout=60) as resp:
     text = resp.read().decode("utf-8")
 
@@ -42,7 +42,7 @@ os.makedirs(HIST, exist_ok=True)
 for slug in TRACKED:
     try:
         r = urllib.request.Request(f"https://getdeploying.com/dataset/gpu-prices/{slug}.csv",
-                                   headers={"User-Agent": "quantum-gpu-prices/1.0"})
+                                   headers={"User-Agent": "tenzo-gpu-prices/1.0"})
         with urllib.request.urlopen(r, timeout=60) as resp:
             hist = list(csv.DictReader(io.StringIO(resp.read().decode("utf-8"))))
     except Exception as e:  # keep the old copy if one GPU fails

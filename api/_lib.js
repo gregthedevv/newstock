@@ -1,4 +1,4 @@
-// Shared helpers for the Quantum API (Vercel functions).
+// Shared helpers for the Tenzo API (Vercel functions).
 // Files in /api that start with "_" are not deployed as routes.
 
 const UC = 'https://unitedcompute.ai/api/v1';
@@ -83,13 +83,13 @@ function preflight(req, res) {
 }
 
 async function getJson(url, timeoutMs) {
-  const r = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'quantum-api/1.0' }, signal: AbortSignal.timeout(timeoutMs || 10000) });
+  const r = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'tenzo-api/1.0' }, signal: AbortSignal.timeout(timeoutMs || 10000) });
   if (!r.ok) throw new Error('Upstream answered ' + r.status);
   return r.json();
 }
 
 async function getText(url, timeoutMs) {
-  const r = await fetch(url, { headers: { 'user-agent': 'quantum-api/1.0' }, signal: AbortSignal.timeout(timeoutMs || 15000) });
+  const r = await fetch(url, { headers: { 'user-agent': 'tenzo-api/1.0' }, signal: AbortSignal.timeout(timeoutMs || 15000) });
   if (!r.ok) throw new Error('Upstream answered ' + r.status);
   return r.text();
 }
