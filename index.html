@@ -209,7 +209,21 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.8}
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>DEVELOPERS</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Build on the same data</h1>
-<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Quantum has no API of its own yet. Every number on this site comes from two public sources you can call directly. Both are licensed CC BY 4.0, so credit the source and link to it when you reuse the data.</p>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Quantum has its own free API, and this site reads from it. Behind it are two public sources, which you can also call directly. Both are licensed CC BY 4.0, so credit the source and link to it when you reuse the data.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Quantum API</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">No key and no sign-up. Any site may call it from a browser. Every answer is JSON and includes the time it was read and the source to credit. Live prices are cached for up to a minute and weekly prices for up to an hour.</p>
+<pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>GET /api/v1                 the list of routes
+GET /api/v1/gpus            every GPU type with a live price, cheapest first
+GET /api/v1/offers?gpu=h100&amp;max_price=3&amp;limit=20
+                            in-stock on-demand offers per cloud
+GET /api/v1/market          weekly lowest, median and highest for 10 GPU types
+GET /api/v1/market?all=1    the same for every GPU type</code></pre>
+<pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>const res = await fetch('/api/v1/offers?gpu=h100&amp;limit=5');
+const { offers } = await res.json();
+for (const o of offers) console.log(o.cloud, o.price_per_hour);</code></pre>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Fields in each offer: gpu_id, gpu_name, gpu_count, vram_gb, cloud, cloud_type, regions, stock, price_per_hour (USD per GPU-hour, excluding VAT). If the live source is down, /api/v1/gpus and /api/v1/offers answer 502; /api/v1/market falls back to a saved copy of the latest week.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">GPU price history (GetDeploying)</h2>
@@ -263,6 +277,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CHANGELOG</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">What changed</h1>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Changes to Quantum, newest first.</p>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">5 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Quantum API v1: /api/v1/gpus, /api/v1/offers and /api/v1/market, free and without a key. The site now reads its prices from it.</li><li>Connect an agent page, opened from the home page and the menu.</li></ul></div>
 <div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85)"><div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .08em; color: #4A4770; margin-bottom: 8px">4 Dec 2026</div><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.55; color: #3A375F"><li>Pricing, Developers, Docs and Changelog pages, each in the menu.</li><li>Data and method section explaining where every number comes from; every menu link now opens its section.</li><li>Market prices covers 10 tracked GPU types, with a saved copy of the latest week as backup.</li><li>Market prices became searchable cards with sorting; page arrows removed.</li><li>Live offers by cloud: a card for each offer, with a GPU picker and the time prices were read.</li><li>GPU prices moved to its own page with weekly market prices.</li><li>Quantum became a live GPU cloud price comparison.</li><li>Earlier the same day, Quantum tracked Elysium tokens and trades; that version was retired.</li></ul></div>
 </section>
 </div>
@@ -270,7 +285,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; letter-spacing: .14em; color: #4A4770"><span aria-hidden="true" style="width: 28px; height: 1px; background: #8A86B0"></span>CONNECT AN AGENT</div>
 <h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.01em">Give your AI agent live GPU prices</h1>
-<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Your agent can look up the same live GPU offers this site shows, then answer questions like which cloud has the cheapest H100 right now. Quantum has no agent server of its own yet, so these steps use the public source behind the Live offers section.</p>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Your agent can look up the same live GPU offers this site shows, then answer questions like which cloud has the cheapest H100 right now. Quantum has no MCP server of its own yet, so step 1 uses the one from United Compute, the source behind the Live offers section. Step 2 uses Quantum&#39;s own API.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">1. Add the MCP server</h2>
@@ -282,10 +297,10 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Your agent then gets tools to search offers, list GPUs, look up one GPU and list providers.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
-<h2 style="margin: 0; font-size: 22px; font-weight: 600">2. Or call the API directly</h2>
-<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">For agents or scripts that can fetch a URL. Prices are in USD per GPU-hour, excluding VAT, and update about every 15 minutes.</p>
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">2. Or call the Quantum API</h2>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">For agents or scripts that can fetch a URL. No key needed. Prices are in USD per GPU-hour, excluding VAT.</p>
 <div style="display: flex; align-items: stretch; gap: 8px; margin-top: 4px">
-<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code id="agent-api">GET https://unitedcompute.ai/api/v1/offers?gpu=h100&amp;limit=5</code></pre>
+<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code id="agent-api">GET /api/v1/offers?gpu=h100&amp;limit=5</code></pre>
 <button type="button" data-copy="agent-api" style="flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(21,19,58,.15); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 14px; cursor: pointer">Copy</button>
 </div>
 </section>
@@ -341,11 +356,16 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   });
   var el = function (id) { return document.getElementById(id); };
   var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+  // Quantum's own API (Vercel functions in /api) first; the public sources directly if it can't be reached.
+  var getJson = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  var ownFirst = function (ownPath, adapt, fallbackUrl) { return getJson(ownPath).then(adapt).catch(function () { return getJson(fallbackUrl); }); };
   var fill = function (t, o) { return t.replace(/__([A-Z0-9]+)__/g, function (m, k) { return k in o ? esc(o[k]) : ''; }); };
   var usd = function (p) { return '$' + (p >= 1 ? p.toFixed(2) : p.toFixed(3).replace(/0$/, '')); };
   // GPU list from United Compute (CC BY 4.0): powers the hero summary and the GPU picker.
   var gpus = [], sumEl = el('gpu-summary'), sel = el('oc-gpu');
-  fetch('https://unitedcompute.ai/api/v1/gpus').then(function (r) { return r.json(); }).then(function (d) {
+  ownFirst('/api/v1/gpus', function (d) {
+    return { gpus: (d.gpus || []).map(function (g) { return { id: g.id, name: g.name, vendor: g.vendor, vram_gb: g.vram_gb, cheapest_price_per_hour: g.cheapest_per_hour }; }) };
+  }, 'https://unitedcompute.ai/api/v1/gpus').then(function (d) {
     gpus = (d.gpus || []).filter(function (g) { return g && g.cheapest_price_per_hour > 0; });
     if (sumEl && gpus.length) {
       var low = gpus.slice().sort(function (x, y) { return x.cheapest_price_per_hour - y.cheapest_price_per_hour; })[0];
@@ -375,8 +395,13 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
     };
     var ocLoad = function () {
       var want = ocWant, g = gpus.filter(function (x) { return x.id === want; })[0];
-      var url = 'https://unitedcompute.ai/api/v1/offers?limit=' + (want ? 100 : 200) + (want ? '&gpu=' + encodeURIComponent(g ? g.name : want) : '');
-      fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var qs = 'limit=' + (want ? 100 : 200) + (want ? '&gpu=' + encodeURIComponent(g ? g.name : want) : '');
+      ownFirst('/api/v1/offers?' + qs, function (d) {
+        return { offers: (d.offers || []).map(function (o) {
+          return { gpu_id: o.gpu_id, gpu_name: o.gpu_name, gpu_count: o.gpu_count, vram_gb: o.vram_gb, provider_name: o.cloud,
+            regions: (o.regions || []).map(function (r) { return { location: r }; }), stock_level: o.stock, price_per_hour: o.price_per_hour };
+        }) };
+      }, 'https://unitedcompute.ai/api/v1/offers?' + qs).then(function (d) {
         if (want !== ocWant) return;
         oc = (d.offers || []).filter(function (o) { return o && o.price_per_hour > 0 && (!want || o.gpu_id === want); })
           .sort(function (a, b) { return a.price_per_hour - b.price_per_hour; });
@@ -390,7 +415,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
     setInterval(ocLoad, 60000);
   }
   // Market prices: latest week of on-demand prices per GPU (GetDeploying, CC BY 4.0).
-  // The live CSV is read first; data/gpu-weekly.csv (a snapshot kept in the repo) is the fallback.
+  // Read from /api/v1/market first; then the live CSV, then data/gpu-weekly.csv (a snapshot kept in the repo).
   var wkRows = el('wk-rows'), wkTplEl = el('wk-tpl');
   if (wkRows && wkTplEl) {
     var TRACKED = ['nvidia-rtx-4090', 'nvidia-rtx-5090', 'nvidia-l4', 'nvidia-l40s', 'nvidia-a100', 'nvidia-rtx-pro-6000', 'nvidia-h100', 'nvidia-h200', 'nvidia-b200', 'nvidia-b300'];
@@ -423,8 +448,14 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
       if (wkNote && wk.length) wkNote.textContent = (q ? list.length + ' shown · ' : '') + wk.length + ' of ' + TRACKED.length + ' GPU types tracked in the weekly market data. The newest week is provisional and can still change.';
     };
     var getText = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); };
-    getText('https://getdeploying.com/dataset/gpu-prices/weekly.csv').catch(function () { return getText('data/gpu-weekly.csv'); }).then(function (t) {
-      var d = parse(t);
+    getJson('/api/v1/market').then(function (j) {
+      return { date: j.week, rows: (j.gpus || []).map(function (g) {
+        var n = nice(g.slug);
+        return { slug: g.slug, name: n.name, vendor: n.vendor, low: g.lowest, med: g.median, high: g.highest, providers: g.providers, offers: g.offers };
+      }) };
+    }).catch(function () {
+      return getText('https://getdeploying.com/dataset/gpu-prices/weekly.csv').catch(function () { return getText('data/gpu-weekly.csv'); }).then(parse);
+    }).then(function (d) {
       d.rows = d.rows.filter(function (r) { return TRACKED.indexOf(r.slug) >= 0; });
       if (!d.rows.length) throw new Error('empty');
       wk = d.rows; wkDateTxt = d.date;
@@ -487,6 +518,9 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
   };
   window.addEventListener('hashchange', route);
   route();
+  // Show the full address of this site's API on the agent page.
+  var agentApi = el('agent-api');
+  if (agentApi && /^https?:/.test(location.origin)) agentApi.textContent = 'GET ' + location.origin + '/api/v1/offers?gpu=h100&limit=5';
   // Copy buttons on the agent page: each copies the text of the element its data-copy names.
   [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
     b.addEventListener('click', function () {

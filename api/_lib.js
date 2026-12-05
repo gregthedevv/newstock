@@ -1,0 +1,92 @@
+// Shared helpers for the Quantum API (Vercel functions).
+// Files in /api that start with "_" are not deployed as routes.
+
+const UC = 'https://unitedcompute.ai/api/v1';
+const GD_WEEKLY = 'https://getdeploying.com/dataset/gpu-prices/weekly.csv';
+
+const SOURCES = {
+  live: {
+    name: 'United Compute',
+    url: 'https://unitedcompute.ai',
+    license: 'CC BY 4.0',
+    note: 'Live cloud GPU offers. Credit United Compute and link to unitedcompute.ai when you reuse this data.'
+  },
+  market: {
+    name: 'GetDeploying, GPU rental price history',
+    url: 'https://getdeploying.com/gpus',
+    license: 'CC BY 4.0',
+    note: 'Weekly on-demand price ranges. Credit: "GetDeploying, GPU rental price history, https://getdeploying.com/gpus, CC BY 4.0".'
+  }
+};
+
+// The 10 GPU types shown in Market prices.
+const TRACKED = ['nvidia-rtx-4090', 'nvidia-rtx-5090', 'nvidia-l4', 'nvidia-l40s', 'nvidia-a100',
+  'nvidia-rtx-pro-6000', 'nvidia-h100', 'nvidia-h200', 'nvidia-b200', 'nvidia-b300'];
+
+function send(res, status, body, cacheSeconds) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  // Vercel's edge cache keeps the answer for cacheSeconds, then serves it stale while it refreshes.
+  if (status === 200 && cacheSeconds) {
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=' + cacheSeconds + ', stale-while-revalidate=' + cacheSeconds * 10);
+  } else {
+    res.setHeader('Cache-Control', 'no-store');
+  }
+  res.statusCode = status;
+  res.end(JSON.stringify(body));
+}
+
+// Answers CORS preflight and rejects anything but GET. Returns true when the request was handled.
+function preflight(req, res) {
+  if (req.method === 'OPTIONS') { send(res, 204, {}, 0); return true; }
+  if (req.method !== 'GET') { send(res, 405, { error: 'Only GET is supported.' }, 0); return true; }
+  return false;
+}
+
+async function getJson(url, timeoutMs) {
+  const r = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'quantum-api/1.0' }, signal: AbortSignal.timeout(timeoutMs || 10000) });
+  if (!r.ok) throw new Error('Upstream answered ' + r.status);
+  return r.json();
+}
+
+async function getText(url, timeoutMs) {
+  const r = await fetch(url, { headers: { 'user-agent': 'quantum-api/1.0' }, signal: AbortSignal.timeout(timeoutMs || 15000) });
+  if (!r.ok) throw new Error('Upstream answered ' + r.status);
+  return r.text();
+}
+
+function num(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+// Parses the GetDeploying weekly CSV and keeps the newest week of on-demand rows.
+function parseWeekly(text) {
+  const lines = String(text || '').trim().split(/\r?\n/);
+  const head = (lines.shift() || '').split(',');
+  const ix = (k) => head.indexOf(k);
+  const rows = lines.map((l) => l.split(','))
+    .filter((c) => c[ix('billing_type')] === 'ON_DEMAND' && !c[ix('reservation_months')]);
+  const week = rows.reduce((m, c) => (c[ix('date')] > m ? c[ix('date')] : m), '');
+  const gpus = rows.filter((c) => c[ix('date')] === week).map((c) => ({
+    slug: c[ix('gpu_slug')],
+    lowest: num(c[ix('min_price')]),
+    median: num(c[ix('median_price')]),
+    highest: num(c[ix('max_price')]),
+    providers: num(c[ix('provider_count')]),
+    offers: num(c[ix('offering_count')])
+  })).filter((g) => g.median > 0);
+  return { week, gpus };
+}
+
+function gpuName(slug) {
+  const parts = String(slug || '').split('-');
+  const v = parts.shift();
+  return {
+    vendor: v === 'amd' ? 'AMD' : v === 'intel' ? 'Intel' : 'NVIDIA',
+    name: parts.map((w) => (/\d/.test(w) || w.length <= 3 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')
+  };
+}
+
+module.exports = { UC, GD_WEEKLY, SOURCES, TRACKED, send, preflight, getJson, getText, num, parseWeekly, gpuName };
