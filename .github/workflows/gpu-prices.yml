@@ -1,0 +1,36 @@
+name: Update weekly GPU prices
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gpu-prices.yml"
+      - "scripts/fetch_gpu_weekly.py"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch latest week
+        run: python scripts/fetch_gpu_weekly.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/gpu-weekly.csv && git ls-files --error-unmatch data/gpu-weekly.csv >/dev/null 2>&1; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/gpu-weekly.csv
+          git commit -m "Update weekly GPU prices"
+          git push
