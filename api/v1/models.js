@@ -8,7 +8,7 @@ const LABS = ['openai', 'anthropic', 'google', 'x-ai', 'deepseek', 'meta-llama',
 function paidText(m) {
   const a = m.architecture || {};
   const out = a.output_modalities || [];
-  return m && m.id && m.id.indexOf(':free') < 0 && out.length === 1 && out[0] === 'text' &&
+  return m && m.id && m.id.indexOf(':free') < 0 && !/guard|embed|moderation|rerank/i.test(m.id) && out.length === 1 && out[0] === 'text' &&
     num(m.pricing && m.pricing.completion) > 0;
 }
 

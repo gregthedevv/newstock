@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quantum — GPU cloud prices">
 <meta property="og:description" content="Every GPU cloud, one price list, live. Compare GPU rental prices across clouds.">
-<meta property="og:image" content="/og.png">
+<meta property="og:image" content="https://newstock-pi.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quantum — GPU cloud prices">
 <meta name="twitter:description" content="Every GPU cloud, one price list, live.">
-<meta name="twitter:image" content="/og.png">
+<meta name="twitter:image" content="https://newstock-pi.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap" rel="stylesheet">
@@ -176,8 +176,8 @@ Eka</textarea></label>
 npx add-mcp 'https://unitedcompute.ai/mcp'
 
 # 2. or call the Quantum API
-GET /api/v1/offers?gpu=h100&amp;limit=5
-GET /api/v1/models
+GET https://newstock-pi.vercel.app/api/v1/offers?gpu=h100&amp;limit=5
+GET https://newstock-pi.vercel.app/api/v1/models
 
 # 3. ask your agent
 Find the cheapest in-stock H100 right now,
@@ -341,7 +341,9 @@ and the cheapest model for a short answer.</pre>
 <section style="display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 28px; color: #15133A; background: rgba(255,255,255,.4); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 20px 50px rgba(40,20,110,.16), inset 0 1px 0 rgba(255,255,255,.7)">
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">Quantum API</h2>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">No key and no sign-up, up to 120 requests a minute per IP address (more get a 429 answer with Retry-After). Any site may call it from a browser. Every answer is JSON and includes the time it was read and the source to credit. Live prices are cached for up to a minute and weekly prices for up to an hour.</p>
-<pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>GET /api/v1                 the list of routes
+<pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>Base URL: https://newstock-pi.vercel.app
+
+GET /api/v1                 the list of routes
 GET /api/v1/gpus            every GPU type with a live price, cheapest first
 GET /api/v1/offers?gpu=h100&amp;max_price=3&amp;limit=20
                             in-stock on-demand offers per cloud
@@ -350,7 +352,7 @@ GET /api/v1/market?all=1    the same for every GPU type
 GET /api/v1/models          AI model prices per 1M tokens (OpenRouter)
 GET /api/v1/pick?gpu=h100&amp;max_price=2.5&amp;min_count=1
                             the cheapest offer that fits, with the reason</code></pre>
-<pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>const res = await fetch('/api/v1/offers?gpu=h100&amp;limit=5');
+<pre style="margin: 8px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code>const res = await fetch('https://newstock-pi.vercel.app/api/v1/offers?gpu=h100&amp;limit=5');
 const { offers } = await res.json();
 for (const o of offers) console.log(o.cloud, o.price_per_hour);</code></pre>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">Fields in each offer: gpu_id, gpu_name, gpu_count, vram_gb, cloud, cloud_type, regions, stock, price_per_hour (USD per GPU-hour, excluding VAT). If the live source is down, /api/v1/gpus and /api/v1/offers answer 502; /api/v1/market falls back to a saved copy of the latest week.</p>
@@ -437,7 +439,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
 <h2 style="margin: 0; font-size: 22px; font-weight: 600">2. Or call the Quantum API</h2>
 <p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3A375F">For agents or scripts that can fetch a URL. No key needed. Prices are in USD per GPU-hour, excluding VAT.</p>
 <div style="display: flex; align-items: stretch; gap: 8px; margin-top: 4px">
-<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code id="agent-api">GET /api/v1/offers?gpu=h100&amp;limit=5</code></pre>
+<pre style="flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: rgba(21,19,58,.07); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color: #15133A"><code id="agent-api">GET https://newstock-pi.vercel.app/api/v1/offers?gpu=h100&amp;limit=5</code></pre>
 <button type="button" data-copy="agent-api" style="flex: none; min-width: 72px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(21,19,58,.15); background: rgba(255,255,255,.7); color: #15133A; font: inherit; font-size: 14px; cursor: pointer">Copy</button>
 </div>
 </section>
@@ -776,7 +778,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
     var fromOpenRouter = function (d) {
       var all = (d.data || []).filter(function (m) {
         var out = (m.architecture || {}).output_modalities || [];
-        return m.id && m.id.indexOf(':free') < 0 && out.length === 1 && out[0] === 'text' && +((m.pricing || {}).completion) > 0;
+        return m.id && m.id.indexOf(':free') < 0 && !/guard|embed|moderation|rerank/i.test(m.id) && out.length === 1 && out[0] === 'text' && +((m.pricing || {}).completion) > 0;
       }).sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
       return { models: Object.keys(LABS).map(function (lab) { return all.filter(function (m) { return m.id.split('/')[0] === lab; })[0]; }).filter(Boolean).map(function (m) {
         return { id: m.id, name: String(m.name || m.id).replace(/^[^:]+:\s*/, ''), lab: m.id.split('/')[0], input_per_mtok: +m.pricing.prompt * 1e6, output_per_mtok: +m.pricing.completion * 1e6, url: 'https://openrouter.ai/' + m.id };
@@ -855,7 +857,7 @@ for (const o of offers) console.log(o.provider_name, o.price_per_hour);</code></
       ownFirst('/api/v1/models?all=1', function (d) { if (!d.models || !d.models.length) throw new Error('empty'); return d; }, 'https://openrouter.ai/api/v1/models').then(function (d) {
         var ids = d.models ? d.models.map(function (m) { return m.id; }) : (d.data || []).filter(function (m) {
           var out = (m.architecture || {}).output_modalities || [];
-          return m.id && m.id.indexOf(':free') < 0 && out.length === 1 && out[0] === 'text' && +((m.pricing || {}).completion) > 0;
+          return m.id && m.id.indexOf(':free') < 0 && !/guard|embed|moderation|rerank/i.test(m.id) && out.length === 1 && out[0] === 'text' && +((m.pricing || {}).completion) > 0;
         }).map(function (m) { return m.id; });
         var count = {};
         ids.forEach(function (id) { var lab = id.split('/')[0]; count[lab] = (count[lab] || 0) + 1; });
