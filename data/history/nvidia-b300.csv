@@ -1,5 +1,4 @@
 gpu_slug,date,billing_type,reservation_months,min_price,max_price,median_price,provider_median_price,provider_count,offering_count
-nvidia-b300,2025-12-01,ON_DEMAND,,5.0,7.25,5.7825,5.4475,2,4
 nvidia-b300,2025-12-08,ON_DEMAND,,4.95,7.25,5.67,5.0,3,11
 nvidia-b300,2025-12-15,ON_DEMAND,,4.95,18.0,5.67,5.4475,4,12
 nvidia-b300,2025-12-22,ON_DEMAND,,4.95,18.0,5.67,5.4475,4,12
@@ -85,3 +84,5 @@ nvidia-b300,2026-11-23,ON_DEMAND,,5.4675,19.8,9.5,9.5,18,31
 nvidia-b300,2026-11-23,SPOT,,4.0,9.7,6.2625,6.17,7,14
 nvidia-b300,2026-11-30,ON_DEMAND,,5.415,19.8,10.0,9.95,23,37
 nvidia-b300,2026-11-30,SPOT,,4.0,19.0755,6.355,6.4725,8,18
+nvidia-b300,2026-12-07,ON_DEMAND,,5.39,18.8,9.5,9.5,23,40
+nvidia-b300,2026-12-07,SPOT,,4.0,23.139,6.17,6.2625,8,17

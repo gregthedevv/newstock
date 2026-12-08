@@ -1,6 +1,4 @@
 gpu_slug,date,billing_type,reservation_months,min_price,max_price,median_price,provider_median_price,provider_count,offering_count
-nvidia-h100,2025-12-01,ON_DEMAND,,0.99,14.9025,2.89,2.99,38,174
-nvidia-h100,2025-12-01,SPOT,,0.73,3.045,2.86,2.19,4,13
 nvidia-h100,2025-12-08,ON_DEMAND,,0.99,14.9025,2.89,2.99,38,175
 nvidia-h100,2025-12-08,SPOT,,0.73,3.045,2.86,2.19,4,13
 nvidia-h100,2025-12-15,ON_DEMAND,,0.99,14.9025,2.81,2.99,38,176
@@ -105,3 +103,5 @@ nvidia-h100,2026-11-23,ON_DEMAND,,1.8,12.29,4.09,3.95,47,137
 nvidia-h100,2026-11-23,SPOT,,0.75,6.6417,2.6455,2.4069,12,40
 nvidia-h100,2026-11-30,ON_DEMAND,,1.8,12.29,4.0781,3.77,51,150
 nvidia-h100,2026-11-30,SPOT,,0.75,6.6417,2.8307,2.781,12,45
+nvidia-h100,2026-12-07,ON_DEMAND,,1.8,12.29,3.79,3.72,53,165
+nvidia-h100,2026-12-07,SPOT,,0.75,6.6417,2.8114,2.78,13,52
